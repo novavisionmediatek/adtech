@@ -14,7 +14,7 @@
   <div>
     <div class="card"><h3>Problems we solve</h3><ul class="check"><li>No visibility into period-wise bunking</li><li>Parents informed late &mdash; or never</li><li>Manual attendance-percentage calculation</li><li>Teachers juggling many classes with no single view</li><li>Homework and notes lost in chat groups</li><li>Absent students falling behind with no way to catch up</li><li>Messy records at inspection time</li></ul></div>
     <div class="card"><h3>Aligned with national priorities</h3><p class="muted">The portal supports goals of NEP 2020 (technology integration, parent involvement), Digital India and data-driven monitoring of attendance. See the <a href="/compliance"><b>compliance page</b></a> for exactly what is and is not claimed.</p></div>
-    <div class="callout"><b>Honest note:</b> <?= e(cfg('app_name')) ?> is a young product. This site runs on demo data so you can try every dashboard safely. We would rather earn trust with a small successful pilot than make big promises.</div>
+    <div class="callout"><b>Honest note:</b> <?= e(cfg('app_name')) ?> is a young product. <?= cfg('demo_mode') ? 'This site runs on demo data so you can try every dashboard safely. ' : '' ?>We would rather earn trust with a small successful pilot than make big promises.</div>
   </div>
 </div></section>
 
@@ -54,7 +54,7 @@
     ['Who is behind ' . cfg('app_name') . '?', '<p>A small product team that builds software for schools. We are in the pilot stage and work directly with school staff to improve the product.</p>'],
     ['Is this a government product?', '<p>No. It is an independent platform designed to <b>align with</b> government priorities such as NEP 2020 and Digital India. It is not certified or endorsed by any authority.</p>'],
     ['Can a school really start in a day?', '<p>Yes, for the basics: register the school, get approved, add classes and subjects, import students by CSV, build the timetable &mdash; and teachers can start marking attendance.</p>'],
-    ['Where is the data stored?', '<p>In this demo, on the server where it runs. For real deployments we recommend hosting in India on government-approved infrastructure. See <a href="/compliance">Compliance</a>.</p>'],
+    ['Where is the data stored?', '<p>' . (cfg('demo_mode') ? 'In this demo, on' : 'On') . ' the server where the portal runs. For government deployments we recommend hosting in India on government-approved infrastructure. See <a href="/compliance">Compliance</a>.</p>'],
     ['How can we work with you?', '<p>Write to us from the <a href="/contact">Contact page</a>. We are happy to run a pilot with one or two classes first.</p>'],
   ]) ?>
 </div></section>

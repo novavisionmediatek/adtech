@@ -20,7 +20,7 @@ function send_mail(string $to, string $name, string $subject, string $html, ?int
     if ($live || !cfg('demo_mode')) foreach ($secrets as $s) if ((string)$s !== '') $stored = str_replace(e((string)$s), '&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;', $stored);
     $id = ins('INSERT INTO outbox(school_id,to_email,to_name,subject,body,status) VALUES(?,?,?,?,?,?)', [$school, $to, $name, $subject, $stored, 'queued']);
     if (!$live) {
-        run('UPDATE outbox SET status=?, error=? WHERE id=?', ['logged', 'Demo mode – SMTP not configured, stored only', $id]);
+        run('UPDATE outbox SET status=?, error=? WHERE id=?', ['logged', 'E-mail is not set up – saved here only, not delivered', $id]);
         $GLOBALS['mail_results'][] = 'logged';
         return $id;
     }

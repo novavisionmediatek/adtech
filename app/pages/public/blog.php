@@ -15,7 +15,7 @@ if ($slug !== '') {
         foreach ($more as $m) echo '<article class="feature post-card"><span class="badge b-blue">' . e($m['category']) . '</span><h3 style="margin-top:10px"><a href="/blog/' . e($m['slug']) . '">' . e($m['title']) . '</a></h3><p class="small"><a href="/blog/' . e($m['slug']) . '">Read article &rarr;</a></p></article>';
         echo '</div></div></section>';
     }
-    echo cta_band('Bring this to your school', 'See period-wise attendance and parent alerts in action.', 'Try the demo', '/login', 'Contact us', '/contact');
+    echo cta_band('Bring this to your school', 'See period-wise attendance and parent alerts in action.', cfg('demo_mode') ? 'Try the demo' : 'Register your school', cfg('demo_mode') ? '/login' : '/signup', 'Contact us', '/contact');
     public_footer(); return;
 }
 $cat = trim((string)($_GET['cat'] ?? ''));
@@ -41,5 +41,5 @@ public_header('Blog', 'Articles on school management, attendance, parent communi
   </div>
   <?= $pager ?>
 </div></section>
-<?= cta_band('Have a topic in mind?', 'Tell us what you would like to read about school management.', 'Suggest a topic', '/contact', 'Try the demo', '/login') ?>
+<?= cta_band('Have a topic in mind?', 'Tell us what you would like to read about school management.', 'Suggest a topic', '/contact', cfg('demo_mode') ? 'Try the demo' : 'Login', '/login') ?>
 <?php public_footer(); ?>

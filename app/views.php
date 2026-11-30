@@ -56,14 +56,16 @@ function view_homework(int $classId, int $limit = 50, int $studentId = 0, bool $
     return ($o ?: '<p class="muted">No homework yet.</p>') . $pager;
 }
 
-/** Lecture library for a class: video/audio play in the page, PDFs and other files open/download, links open in a new tab. */
+/** Lecture library for a class: video/audio play in the page, YouTube in a pop-up, PDFs and other files open/download, other links open in a new tab. */
 function view_lectures(int $classId, int $subjectId = 0): string {
     [$rows, $pager] = paginate('SELECT l.*, sub.name sname, u.name fname FROM lectures l JOIN subjects sub ON sub.id=l.subject_id JOIN users u ON u.id=l.faculty_id WHERE l.class_id=?' .
         ($subjectId ? ' AND l.subject_id=?' : '') . ' ORDER BY COALESCE(l.lecture_date, substr(l.created_at,1,10)) DESC, l.id DESC', $subjectId ? [$classId, $subjectId] : [$classId], 10);
     $o = ''; $items = lecture_items(array_column($rows, 'id'));
     foreach ($rows as $l) {
-        $media = ''; $btn = '';
+        $media = ''; $btn = ''; $videos = 0;
         foreach ($items[$l['id']] ?? [] as $i) {
+            if ($i['kind'] === 'link' && ($v = youtube_video((string)$i['url']))) { $videos++; // plays here, no jump to YouTube
+                $media .= youtube_button($v, (string)$l['title'], 'yt-tile', '<i aria-hidden="true">&#9654;</i><span><b>Play video' . ($videos > 1 ? ' ' . $videos : '') . '</b><small>' . e($l['title']) . '</small></span>'); continue; }
             if ($i['kind'] === 'link') { $btn .= '<a class="btn btn-sm btn-accent" target="_blank" rel="noopener noreferrer" href="' . e($i['url']) . '">' . e(preg_replace('#^https?://(www\.)?#', '', mb_strimwidth((string)$i['url'], 0, 38, '...'))) . ' &#8599;</a> '; continue; }
             $ext = strtolower(pathinfo((string)$i['file_name'], PATHINFO_EXTENSION)); $src = '/file/lecture/' . (int)$i['id'];
             if (in_array($ext, ['mp4', 'webm', 'ogg'], true)) $media .= '<div class="lec-cap">' . e($i['file_name']) . ' &middot; <a href="' . $src . '?dl=1">Download</a></div><video class="lec-media" controls preload="metadata" src="' . $src . '"></video>';

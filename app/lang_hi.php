@@ -15,6 +15,7 @@ return [
     // roles
     'Super Admin' => 'मुख्य प्रशासक', 'School Admin' => 'विद्यालय प्रशासक', 'Student' => 'विद्यार्थी', 'Parent' => 'अभिभावक', 'Teacher' => 'शिक्षक',
     // public site
+    'Play video' => 'वीडियो चलाएँ',
     'Home' => 'मुख्य पृष्ठ', 'About' => 'परिचय', 'Features' => 'सुविधाएँ', 'Compliance' => 'अनुपालन', 'Blog' => 'ब्लॉग', 'Contact' => 'संपर्क', 'Login' => 'लॉग इन',
     'Register school' => 'विद्यालय पंजीकरण', 'Register your school' => 'अपना विद्यालय पंजीकृत करें', 'Apply for admission' => 'प्रवेश के लिए आवेदन', 'Forgot password?' => 'पासवर्ड भूल गए?', 'Forgot your password?' => 'पासवर्ड भूल गए?',
     'Send reset link' => 'रीसेट लिंक भेजें', 'E-mail / User ID' => 'ई-मेल / यूज़र आईडी', 'E-mail or User ID' => 'ई-मेल या यूज़र आईडी', 'Password' => 'पासवर्ड', 'Set a new password' => 'नया पासवर्ड बनाएँ', 'Save new password' => 'नया पासवर्ड सहेजें',

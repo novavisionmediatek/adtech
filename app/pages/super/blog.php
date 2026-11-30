@@ -29,5 +29,5 @@ dash_header('Blog manager');
 <?php foreach ($rows as $r): ?><tr><td><a href="/blog/<?= e($r['slug']) ?>" target="_blank"><?= e($r['title']) ?></a></td><td><?= e($r['category']) ?></td><td><?= e(fmt_date($r['created_at'])) ?></td><td><?= $r['published'] ? badge('Published', 'green') : badge('Draft') ?></td>
   <td class="right"><a class="btn btn-sm" href="?edit=<?= (int)$r['id'] ?>">Edit</a> <form method="post" style="display:inline"><?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= (int)$r['id'] ?>"><button class="btn btn-sm btn-danger"<?= confirm_attr('Delete post?') ?>>Delete</button></form></td></tr>
 <?php endforeach; ?></table></div><?= $pager ?></div>
-<script src="/assets/js/editor.js"></script>
+<script src="<?= asset('/assets/js/editor.js') ?>"></script>
 <?php dash_footer(); ?>

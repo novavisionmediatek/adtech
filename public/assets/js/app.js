@@ -149,3 +149,29 @@ document.querySelectorAll('[data-autosubmit]').forEach(function (s) { s.addEvent
   var box = pager.closest('.card') || pager.parentElement;
   window.requestAnimationFrame(function () { box.scrollIntoView({ block: 'start', behavior: 'auto' }); });
 })();
+
+// Lecture videos: play YouTube in a pop-up on the portal. The frame is not allowed to open new windows or leave this page.
+(function () {
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-yt]'); if (!b) return;
+    var id = b.getAttribute('data-yt'); if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+    var start = parseInt(b.getAttribute('data-start'), 10) || 0, hi = document.documentElement.lang === 'hi';
+    function make(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
+    var pop = make('dialog', 'video-pop'), head = make('div', 'vp-head'), title = make('b', '', b.getAttribute('data-title') || 'Video'), close = make('button', 'vp-close', '\u2715');
+    close.type = 'button'; close.setAttribute('aria-label', hi ? 'बंद करें' : 'Close');
+    var frame = make('iframe');
+    frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation');
+    frame.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
+    frame.setAttribute('allowfullscreen', '');
+    frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    frame.title = title.textContent;
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1' + (start ? '&start=' + start : '');
+    var box = make('div', 'vp-frame'); box.appendChild(frame);
+    head.appendChild(title); head.appendChild(close); pop.appendChild(head); pop.appendChild(box);
+    pop.appendChild(make('p', 'vp-note', hi ? 'वीडियो न चले तो अपने शिक्षक को बताएँ।' : 'If the video does not play, please tell your teacher.'));
+    close.addEventListener('click', function () { pop.close(); });
+    pop.addEventListener('click', function (ev) { if (ev.target === pop) pop.close(); }); // click on the dark area
+    pop.addEventListener('close', function () { pop.remove(); b.focus(); }); // removing the frame stops the video
+    document.body.appendChild(pop); pop.showModal();
+  });
+})();

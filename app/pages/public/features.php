@@ -51,7 +51,7 @@ $groups = [
     <div class="slot"><div class="info"><b>Chapter 4 &ndash; Heat</b> <span class="badge b-blue">Science</span><div class="muted small">3 items &middot; by Mrs. Verma</div></div></div>
     <div class="slot"><div class="info"><b><?= ico('&#127916;') ?> heat-recording.mp4</b><div class="muted small">Plays in the page</div></div></div>
     <div class="slot"><div class="info"><b><?= ico('&#128196;') ?> chapter-4-notes.pdf</b><div class="muted small">Open or download</div></div></div>
-    <div class="slot"><div class="info"><b><?= ico('&#128279;') ?> youtube.com/...</b><div class="muted small">Opens in a new tab</div></div></div></div>
+    <div class="slot"><div class="info"><b><?= ico('&#128279;') ?> youtube.com/...</b><div class="muted small">Plays in a pop-up on the portal</div></div></div></div>
 </div></section>
 
 <section class="section"><div class="container">
@@ -75,5 +75,6 @@ $groups = [
     ['Is there a mobile app?', '<p>The website is mobile-friendly today. A dedicated app is on the longer-term roadmap.</p>'],
   ]) ?>
 </div></section>
-<?= cta_band('See every dashboard yourself', 'Log in with the demo accounts and explore as a teacher, student, parent or principal.', 'Try the demo', '/login', 'Register your school', '/signup') ?>
+<?= cfg('demo_mode') ? cta_band('See every dashboard yourself', 'Log in with the demo accounts and explore as a teacher, student, parent or principal.', 'Try the demo', '/login', 'Register your school', '/signup')
+    : cta_band('Bring this to your school', 'Register your school and start with attendance, homework and parent alerts.', 'Register your school', '/signup', 'Talk to us', '/contact') ?>
 <?php public_footer(); ?>

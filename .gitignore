@@ -23,3 +23,7 @@ design-backup/
 *.log
 Thumbs.db
 .DS_Store
+
+# Deployment files with settings, database and logins
+final/
+deploy/

@@ -88,7 +88,7 @@
   </div>
   <div class="callout" style="margin-top:0">
     <h3 style="margin-top:0">What we do <u>not</u> claim</h3>
-    <p>These are <b>design alignments, not certifications</b>. This demo has not yet undergone an independent security audit, and we do not hold any government approval. Before a production roll-out we recommend:</p>
+    <p>These are <b>design alignments, not certifications</b>. This product has not yet undergone an independent security audit, and we do not hold any government approval. Before a production roll-out we recommend:</p>
     <ul class="check"><li>A third-party security audit / VAPT by a CERT-In empanelled auditor</li><li>Hosting on government-approved cloud, with data stored in India</li><li>Encrypted backups and a tested disaster-recovery plan</li><li>HTTPS everywhere and optional two-factor login for admins</li><li>Parental consent and data-request workflows for DPDP</li></ul>
   </div>
 </div></section>

@@ -60,7 +60,7 @@ public_header('Contact us');
 <section class="section alt"><div class="container">
   <?= section_head('quick answers', 'Contact - FAQ') ?>
   <?= faq_html([
-    ['How do I get a demo?', '<p>Log in with the demo accounts on the <a href="/login">login page</a>, or send a message asking for a guided demo.</p>'],
+    ['How do I get a demo?', cfg('demo_mode') ? '<p>Log in with the demo accounts on the <a href="/login">login page</a>, or send a message asking for a guided demo.</p>' : '<p>Send us a message asking for a guided demo and we will arrange a time.</p>'],
     ['I am a parent and cannot log in.', '<p>Ask your child\'s school office. The school admin can reset your password and confirm the e-mail address on file.</p>'],
     ['I did not receive an absence alert.', '<p>Check your spam folder and ask the school to verify your e-mail address. The school admin can also see the alert in the e-mail log.</p>'],
     ['How do I report a security problem?', '<p>Please write to us immediately with "Security" as the subject and a short description. Do not share personal data publicly.</p>'],

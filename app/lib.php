@@ -134,11 +134,30 @@ function lecture_items(array $ids): array {
     foreach (q('SELECT * FROM lecture_items WHERE lecture_id IN (' . implode(',', array_map('intval', $ids)) . ') ORDER BY id') as $i) $by[$i['lecture_id']][] = $i;
     return $by;
 }
+/** [video id, start second] when the link is a single YouTube video, otherwise null. */
+function youtube_video(string $url): ?array {
+    $u = parse_url(trim($url));
+    if (!$u || !in_array(strtolower($u['scheme'] ?? ''), ['http', 'https'], true)) return null;
+    $host = preg_replace('/^(www|m|music)\./', '', strtolower($u['host'] ?? '')); $path = $u['path'] ?? ''; parse_str($u['query'] ?? '', $q); $id = '';
+    if ($host === 'youtu.be') $id = explode('/', ltrim($path, '/'))[0];
+    elseif ($host === 'youtube.com' || $host === 'youtube-nocookie.com') {
+        if ($path === '/watch') $id = is_string($q['v'] ?? null) ? $q['v'] : '';
+        elseif (preg_match('#^/(?:embed|shorts|live|v)/([^/]+)#', $path, $m)) $id = $m[1];
+    }
+    if (!preg_match('/^[A-Za-z0-9_-]{11}$/', $id) || $id === 'videoseries') return null;
+    $t = $q['t'] ?? $q['start'] ?? ''; $start = 0; // "90", "90s" or "1h2m3s"
+    if (is_string($t) && preg_match('/^(?:(\d{1,2})h)?(?:(\d{1,4})m)?(?:(\d{1,6})s?)?$/', $t, $m)) $start = (int)($m[1] ?? 0) * 3600 + (int)($m[2] ?? 0) * 60 + (int)($m[3] ?? 0);
+    return [$id, $start];
+}
+/** Button that plays a YouTube video in a pop-up (see app.js) - the viewer stays on the portal. */
+function youtube_button(array $video, string $title, string $class, string $inner): string {
+    return '<button type="button" class="' . e($class) . '" data-yt="' . e($video[0]) . '" data-start="' . (int)$video[1] . '" data-title="' . e($title) . '">' . $inner . '</button>';
+}
 function lecture_items_links(array $items): string {
     $o = '';
     foreach ($items as $i) $o .= $i['kind'] === 'file'
         ? '<a href="/file/lecture/' . (int)$i['id'] . '" target="_blank">' . e($i['file_name']) . '</a><br>'
-        : '<a href="' . e($i['url']) . '" target="_blank" rel="noopener noreferrer">' . e(mb_strimwidth(preg_replace('#^https?://#', '', (string)$i['url']), 0, 40, '...')) . ' &#8599;</a><br>';
+        : (($v = youtube_video((string)$i['url'])) ? youtube_button($v, 'Lecture video', 'btn btn-sm btn-accent yt-small', '&#9654; Play video') . '<br>' : '<a href="' . e($i['url']) . '" target="_blank" rel="noopener noreferrer">' . e(mb_strimwidth(preg_replace('#^https?://#', '', (string)$i['url']), 0, 40, '...')) . ' &#8599;</a><br>');
     return $o ?: '-';
 }
 function q(string $sql, array $p = []): array { $s = db()->prepare($sql); $s->execute($p); return $s->fetchAll(); }

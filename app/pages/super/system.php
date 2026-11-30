@@ -27,6 +27,9 @@ if ($demo !== '') foreach (q("SELECT username, password_hash FROM users WHERE ac
 if ($demo === '') $add('Security', 'Demo passwords', 'warn', "Not checked - put the demo password in 'demo_password' in config.php to check for accounts that still use it");
 else $add('Security', 'Demo passwords', $weak ? 'bad' : 'ok', $weak ? 'Still using the demo password: ' . implode(', ', $weak) . (count($weak) >= 5 ? ' ...' : '') . ' - change or disable these accounts' : 'No account that was checked uses the demo password');
 
+$samples = (int)val("SELECT COUNT(*) FROM schools WHERE udise IN ('DEMO-0000001','DEMO-0000002')");
+$add('Security', 'Sample schools', $samples && !cfg('demo_mode') ? 'bad' : ($samples ? 'warn' : 'ok'), $samples ? "$samples sample school(s) with made-up records are still here - remove them on the Demo data page" : 'None');
+
 $mail = !empty(cfg('smtp', [])['host']);
 $sent = (int)val("SELECT COUNT(*) FROM outbox WHERE status='sent'");
 $add('E-mail and alerts', 'E-mail (SMTP)', !$mail ? 'bad' : ($sent ? 'ok' : 'warn'), !$mail ? 'Not set up - nothing is delivered. Fill in the smtp block in config.php.' : ($sent ? "$sent e-mail(s) delivered" : 'Set up but not yet proven - send a test e-mail from Email log'));

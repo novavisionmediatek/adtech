@@ -17,11 +17,11 @@ $board = [
   <span class="tag"><i class="dot"></i>Built around the school day</span>
   <h1>Every period, <span class="mark">accounted for.</span></h1>
   <p><?= $app ?> gives your school one live picture: who is in which class, what was taught, and which parent needs to know.</p>
-  <div class="h-cta"><a class="btn btn-primary btn-lg arrow" href="/login">Open the demo school</a><a class="btn btn-lg" href="/signup">Register your school</a></div>
+  <div class="h-cta"><a class="btn btn-primary btn-lg arrow" href="/login"><?= cfg('demo_mode') ? 'Open the demo school' : 'Login' ?></a><a class="btn btn-lg" href="/signup">Register your school</a></div>
   <ul class="h-points"><li>No app to install</li><li>Parents only need e-mail</li><li>Works on basic phones</li></ul>
 
   <div class="board">
-    <div class="board-top"><b>Today at Demo Public School</b><div class="legend"><span class="ok">Marked</span><span class="abs">Absent found</span><span class="live">In progress</span></div></div>
+    <div class="board-top"><b><?= cfg('demo_mode') ? 'Today at Demo Public School' : 'A school day at a glance' ?></b><div class="legend"><span class="ok">Marked</span><span class="abs">Absent found</span><span class="live">In progress</span></div></div>
     <div class="board-scroll"><div class="board-grid">
       <div class="bh">Class</div><?php for ($p = 1; $p <= 6; $p++) echo '<div class="bh">P' . $p . '<small>' . e(substr(period_time($p), 0, 5)) . '</small></div>'; ?>
       <?php $n = 0; foreach ($board as $class => $cells): ?>
@@ -33,12 +33,14 @@ $board = [
   </div>
 </div></section>
 
+<?php if ($students): // no row of zeros on a portal that is just starting ?>
 <section class="facts"><div class="container">
   <div><b data-count><?= number_format($marked) ?></b><span>class periods recorded</span></div>
   <div><b data-count><?= number_format($students) ?></b><span>students on the platform</span></div>
   <div><b data-count><?= number_format($homework) ?></b><span>homework items shared</span></div>
-  <div><b data-count><?= number_format($schools) ?></b><span>active demo school<?= $schools === 1 ? '' : 's' ?></span></div>
+  <div><b data-count><?= number_format($schools) ?></b><span>active <?= cfg('demo_mode') ? 'demo ' : '' ?>school<?= $schools === 1 ? '' : 's' ?></span></div>
 </div></section>
+<?php endif; ?>
 
 <section class="section"><div class="container">
   <?= section_head('The problem we fix', 'A paper register cannot keep up', 'What changes when the register, the homework and the parent are connected.') ?>
