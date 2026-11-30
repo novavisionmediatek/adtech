@@ -55,7 +55,8 @@ function public_header(string $title, string $desc = ''): void {
     $u = me();
     echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' .
         '<title>' . e($title) . ' | ' . e($app) . '</title><meta name="description" content="' . e($desc ?: cfg('tagline')) . '">' .
-        FONT_LINK . '<link rel="stylesheet" href="' . asset('/assets/css/app.css') . '"></head><body class="public">';
+        FONT_LINK . '<link rel="stylesheet" href="' . asset('/assets/css/app.css') . '"></head><body class="public p-' . e($first === '' ? 'home' : preg_replace('/[^a-z]/', '', $first)) . '">';
+    if ($head = site_picture_custom('head-' . ($first === 'reset' ? 'forgot' : preg_replace('/[^a-z]/', '', $first)))) echo '<style>body.public .page-hero:before{background:center/cover no-repeat url("' . e($head) . '");border-radius:18px}</style>';
     echo '<div class="topline"><div class="container"><span>' . (cfg('demo_mode') ? 'Demo portal &middot; all names and records are sample data' : e(cfg('tagline'))) . '</span>' .
         '<span><a href="/compliance">Security</a><a href="mailto:' . e(cfg('admin_email')) . '">' . e(cfg('admin_email')) . '</a></span></div></div>' .
         '<header class="site-header"><div class="container nav-wrap">' .
@@ -83,15 +84,15 @@ function public_footer(): void {
 function nav_for(string $role): array {
     $g = fn(string $label) => ['', $label, ''];
     return match ($role) {
-        'super_admin' => [['super', 'Overview', '&#9776;'], ['super/schools', 'Schools', '&#127979;'], ['super/users', 'All users', '&#128101;'], ['super/attendance', 'Attendance', '&#9989;'], ['super/reports', 'Government report', '&#128200;'],
-            $g('Other'), ['super/blog', 'Blog manager', '&#9998;'], ['super/careers', 'Careers', '&#128188;'], ['super/messages', 'Contact messages', '&#9993;'], ['super/outbox', 'Email log', '&#128231;'], ['super/audit', 'Audit log', '&#128274;'], ['super/backup', 'Backup', '&#128193;'], ['super/system', 'System check', '&#128295;'], ['super/demo', 'Demo data', '&#128269;']],
+        'super_admin' => [['super', 'Overview', '&#9776;'], ['super/schools', 'Schools', '&#127979;'], ['super/users', 'All users', '&#128101;'], ['super/attendance', 'Attendance', '&#9989;'], ['super/lectures', 'Lectures', '&#127909;'], ['super/tests', 'Tests (MCQ)', '&#128220;'], ['super/reports', 'Government report', '&#128200;'],
+            $g('Other'), ['super/blog', 'Blog manager', '&#9998;'], ['super/images', 'Website images', '&#127909;'], ['super/careers', 'Careers', '&#128188;'], ['super/messages', 'Contact messages', '&#9993;'], ['super/outbox', 'Email log', '&#128231;'], ['super/audit', 'Audit log', '&#128274;'], ['super/backup', 'Backup', '&#128193;'], ['super/system', 'System check', '&#128295;'], ['super/demo', 'Demo data', '&#128269;']],
         'school_admin' => [['admin', 'Overview', '&#9776;'],
-            $g('Daily work'), ['admin/attendance', 'Attendance', '&#9989;'], ['admin/staff_attendance', 'Faculty attendance', '&#128339;'], ['admin/timetable', 'Timetable', '&#128197;'], ['admin/requests', 'Leave requests', '&#128196;'], ['admin/leave', 'Holidays & leave', '&#9728;'], ['admin/homework', 'Homework', '&#128221;'], ['admin/lectures', 'Lectures', '&#127909;'], ['admin/notices', 'Notices', '&#128226;'],
+            $g('Daily work'), ['admin/attendance', 'Attendance', '&#9989;'], ['admin/staff_attendance', 'Faculty attendance', '&#128339;'], ['admin/timetable', 'Timetable', '&#128197;'], ['admin/requests', 'Leave requests', '&#128196;'], ['admin/leave', 'Holidays & leave', '&#9728;'], ['admin/homework', 'Homework', '&#128221;'], ['admin/lectures', 'Lectures', '&#127909;'], ['admin/tests', 'Tests (MCQ)', '&#128220;'], ['admin/notices', 'Notices', '&#128226;'],
             $g('School'), ['admin/classes', 'Classes', '&#127979;'], ['admin/subjects', 'Subjects', '&#128214;'], ['admin/faculty', 'Faculty', '&#128104;'], ['admin/students', 'Students', '&#127891;'],
             $g('Exams & fees'), ['admin/exams', 'Exams & results', '&#128200;'], ['admin/fees', 'Fees', '&#128188;'],
             $g('Office'), ['admin/admissions', 'Admissions', '&#128273;'], ['admin/certificates', 'Certificates', '&#128220;'], ['admin/library', 'Library', '&#128218;'], ['admin/transport', 'Transport', '&#127970;'], ['admin/alerts', 'SMS & WhatsApp', '&#9993;'], ['admin/outbox', 'Email log', '&#128231;']],
-        'faculty' => [['faculty', 'My day', '&#9776;'], ['faculty/attendance', 'Mark attendance', '&#9989;'], ['faculty/homework', 'Homework', '&#128221;'], ['faculty/marks', 'Exam marks', '&#9998;'], ['faculty/lectures', 'Lectures', '&#127909;'], ['faculty/timetable', 'My timetable', '&#128197;'], ['faculty/reports', 'Class reports', '&#128200;'], ['faculty/my_attendance', 'My attendance', '&#128339;'], ['faculty/leave', 'My leave', '&#128196;']],
-        'student' => [['student', 'My dashboard', '&#9776;'], ['student/attendance', 'Attendance', '&#9989;'], ['student/homework', 'Homework', '&#128221;'], ['student/results', 'Results', '&#128200;'], ['student/lectures', 'Lectures', '&#127909;'], ['student/timetable', 'Timetable', '&#128197;'], ['student/fees', 'Fees', '&#128188;'], ['student/certificates', 'Certificates', '&#128220;'], ['student/campus', 'Library & bus', '&#128218;']],
+        'faculty' => [['faculty', 'My day', '&#9776;'], ['faculty/attendance', 'Mark attendance', '&#9989;'], ['faculty/homework', 'Homework', '&#128221;'], ['faculty/marks', 'Exam marks', '&#9998;'], ['faculty/lectures', 'Lectures', '&#127909;'], ['faculty/tests', 'Tests (MCQ)', '&#128220;'], ['faculty/timetable', 'My timetable', '&#128197;'], ['faculty/reports', 'Class reports', '&#128200;'], ['faculty/my_attendance', 'My attendance', '&#128339;'], ['faculty/leave', 'My leave', '&#128196;']],
+        'student' => [['student', 'My dashboard', '&#9776;'], ['student/attendance', 'Attendance', '&#9989;'], ['student/homework', 'Homework', '&#128221;'], ['student/results', 'Results', '&#128200;'], ['student/lectures', 'Lectures', '&#127909;'], ['student/tests', 'Tests (MCQ)', '&#128220;'], ['student/timetable', 'Timetable', '&#128197;'], ['student/fees', 'Fees', '&#128188;'], ['student/certificates', 'Certificates', '&#128220;'], ['student/campus', 'Library & bus', '&#128218;']],
         'parent' => [['parent', 'My children', '&#9776;'], ['parent/notices', 'Notices', '&#128226;'], ['parent/emails', 'Alerts received', '&#128231;'], ['parent/alerts', 'Alert settings', '&#128295;']],
         default => [],
     };
@@ -105,15 +106,16 @@ function dash_header(string $title, string $actions = ''): void {
         '<title>' . e($title) . ' | ' . $app . '</title>' . FONT_LINK . '<link rel="stylesheet" href="' . asset('/assets/css/app.css') . '"></head><body class="dash">';
     echo '<input type="checkbox" id="sidetoggle" class="navtoggle"><aside class="sidebar"><a class="brand light" href="/"><span class="brand-mark">V</span><span>' . $app . '</span></a>';
     echo '<div class="who"><b>' . e($u['name']) . '</b><span>' . e(ROLE_LABEL[$u['role']]) . ($u['school_name'] ? ' &middot; ' . e($u['school_name']) : '') . '</span></div><nav>';
+    $navPath = ['student/test' => 'student/tests', 'faculty/quiz' => 'faculty/lectures', 'faculty/lecture_edit' => 'faculty/lectures'][$path] ?? $path;
     foreach (nav_for($u['role']) as [$href, $label, $icon]) {
         if ($href === '') { echo '<span class="nav-group">' . e($label) . '</span>'; continue; }
-        $active = $path === $href || ($href !== ROLE_HOME[$u['role']] && str_starts_with($path, $href)) ? ' class="active"' : '';
+        $active = $navPath === $href || ($href !== ROLE_HOME[$u['role']] && str_starts_with($navPath, $href)) ? ' class="active"' : '';
         $count = $href === 'admin/requests' ? $waiting : ($href === 'admin/admissions' ? $newAdm : 0);
         echo '<a href="' . url($href) . '"' . $active . '><i>' . ico($icon) . '</i>' . e($label) . ($count ? '<em class="nav-count">' . $count . '</em>' : '') . '</a>';
     }
     echo '</nav><div class="side-foot">' . lang_switch_link() . '<a href="/account/password">Change password</a><a href="/logout">Logout</a></div></aside>';
     echo '<div class="content"><header class="topbar"><label for="sidetoggle" class="burger" aria-label="Menu">&#9776;</label><h1>' . e($title) . '</h1><div class="top-actions">' . $actions .
-        '<span class="muted">' . date('D, d M Y') . '</span></div></header><div class="page">' . flash_html();
+        '<span class="muted">' . date('D, d M Y') . '</span></div></header><div class="page">' . flash_html() . page_banner($path, $u);
 }
 function dash_footer(): void { echo '</div></div><script src="' . asset('/assets/js/app.js') . '"></script></body></html>'; }
 

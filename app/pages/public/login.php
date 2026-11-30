@@ -12,6 +12,7 @@ public_header('Login');
 ?>
 <section class="login-split">
   <div class="login-art">
+    <img class="la-img" src="<?= e(site_picture('login')) ?>" alt="">
     <span class="doodle d1" style="top:10%;left:60%">&#10022;</span><span class="doodle d3" style="top:70%;right:10%;font-size:44px">&#9733;</span>
     <h2>Good morning, <span class="hl" style="color:var(--gold2)">class!<svg viewBox="0 0 200 12" preserveAspectRatio="none"><path d="M2 8 Q 25 0 50 7 T 100 6 T 150 7 T 198 4" fill="none" stroke="#f5a524" stroke-width="5" stroke-linecap="round"/></svg></span></h2>
     <p>Attendance, homework and parents &mdash; all one login away.</p>

@@ -36,6 +36,8 @@ $jobs = q('SELECT * FROM jobs WHERE active=1 ORDER BY created_at DESC');
 public_header('Careers', 'Join the team building technology for Indian schools.');
 ?>
 <section class="page-hero"><div class="container"><h1>Careers</h1><p>Help us bring simple, secure technology to every classroom.</p></div></section>
+<?= story_section('teamwork', 'our team', 'Small team, real classrooms', 'We build tools that teachers use every day, so we care about simple screens, speed and honest work.') ?>
+
 <section class="section"><div class="container split">
   <div class="prose">
     <span class="kicker" style="text-align:left">join us</span>
@@ -78,6 +80,12 @@ public_header('Careers', 'Join the team building technology for Indian schools.'
     <div><h3>Decision</h3><p>We share feedback and a clear answer within a few working days.</p></div>
   </div>
 </div></section>
+
+<?= gallery_section('what you work on', 'Your work reaches schools', [
+    ['classroom', 'Teaching tools', 'Attendance, lectures and tests that save a teacher time.'],
+    ['support', 'School support', 'Helping schools set up and answering their questions.'],
+    ['library', 'Learning content', 'Guides and articles for schools and parents.'],
+], 'section alt') ?>
 
 <section class="section"><div class="container">
   <?= section_head('questions', 'Careers - FAQ') ?>

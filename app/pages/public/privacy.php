@@ -1,5 +1,7 @@
 <?php public_header('Privacy & Terms', 'How student, parent and faculty data is collected, used, protected and deleted.'); ?>
 <section class="page-hero"><div class="container"><h1>Privacy &amp; Data Protection</h1><p>Plain-language notice. Sample text &mdash; to be reviewed by legal counsel before launch.</p></div></section>
+<?= story_section('security', 'in plain words', 'What we keep, and why', 'Only what a school needs to run its day. The details are below.') ?>
+
 <section class="section"><div class="container split">
 <div class="prose">
 <h2 style="margin-top:0">Summary</h2>

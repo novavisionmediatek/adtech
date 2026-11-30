@@ -18,11 +18,11 @@ require APP . '/leave.php';
 require APP . '/staff_attendance.php';
 require APP . '/pager.php';
 require APP . '/class_log.php';
-foreach (['schema_extra', 'security', 'backup', 'alerts', 'exams', 'requests', 'submissions', 'fees', 'office', 'campus', 'i18n'] as $m) require APP . "/$m.php";
+foreach (['schema_extra', 'security', 'backup', 'alerts', 'exams', 'requests', 'submissions', 'fees', 'office', 'campus', 'i18n', 'quiz', 'media', 'visuals', 'site_images'] as $m) require APP . "/$m.php";
 date_default_timezone_set(cfg('timezone', 'Asia/Kolkata'));
 
 if (!is_dir(DATA_DIR)) { mkdir(DATA_DIR, 0775, true); }
-foreach (['homework', 'resumes', 'lectures', 'blog', 'submissions'] as $d) { if (!is_dir(UPLOAD_DIR . '/' . $d)) { mkdir(UPLOAD_DIR . '/' . $d, 0775, true); } }
+foreach (['homework', 'resumes', 'lectures', 'blog', 'submissions', 'site'] as $d) { if (!is_dir(UPLOAD_DIR . '/' . $d)) { mkdir(UPLOAD_DIR . '/' . $d, 0775, true); } }
 
 session_name('vsid');
 session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax', 'path' => '/']);

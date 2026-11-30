@@ -1,6 +1,9 @@
 <?php public_header('Compliance & Security', 'How the portal protects student data, what is implemented today, and the path to formal certification.'); ?>
 <section class="page-hero"><div class="container"><h1>Compliance &amp; Security</h1><p>Designed for public-sector scrutiny from day one.</p></div></section>
 
+<?= story_section('security', 'protecting students', 'Student data needs care', 'The portal is built with controls that you can check yourself. They support, but do not replace, an independent security audit.',
+    ['Role-based access', 'Passwords stored only as hashes', 'Audit log and database backups']) ?>
+
 <section class="section"><div class="container">
   <?= section_head('at a glance', 'Security you can verify') ?>
   <div class="numbers">
@@ -92,6 +95,8 @@
     <ul class="check"><li>A third-party security audit / VAPT by a CERT-In empanelled auditor</li><li>Hosting on government-approved cloud, with data stored in India</li><li>Encrypted backups and a tested disaster-recovery plan</li><li>HTTPS everywhere and optional two-factor login for admins</li><li>Parental consent and data-request workflows for DPDP</li></ul>
   </div>
 </div></section>
+
+<?= story_section('office', 'oversight', 'Records that can be examined', 'Attendance, class records, results and reports can be viewed on screen and downloaded in Excel.', [], true, 'section') ?>
 
 <section class="section alt"><div class="container">
   <?= section_head('for officials', 'Questions an inspector might ask') ?>

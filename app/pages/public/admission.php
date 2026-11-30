@@ -10,6 +10,7 @@ $v = fn(string $k) => e(is_string($f[$k] ?? null) ? $f[$k] : '');
 public_header('Apply for admission', 'Online admission application');
 ?>
 <section class="page-hero"><div class="container"><h1>Apply for admission</h1><p>Send the child's details to the school online.</p></div></section>
+<div class="form-art"><?= scene('classroom', 'A classroom') ?></div>
 <section class="auth wide"><div class="card">
   <?php if ($err): ?><div class="alert alert-err" style="width:auto"><?= e($err) ?></div><?php endif; ?>
   <?php if (!$schools): ?><p class="muted">No school is accepting applications online right now.</p><?php else: ?>

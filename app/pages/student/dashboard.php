@@ -16,4 +16,5 @@ dash_header('Hello, ' . explode(' ', $st['name'])[0]);
 </div>
 <?= upcoming_holidays_html((int)$st['school_id'], (int)$st['class_id']) ?>
 <div class="card"><h3>Notices</h3><?= notices_html(notices_for(sid(), 3)) ?></div>
+<?= dashboard_charts('student') ?>
 <?php dash_footer(); ?>

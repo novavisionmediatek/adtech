@@ -19,6 +19,7 @@ $board = [
   <p><?= $app ?> gives your school one live picture: who is in which class, what was taught, and which parent needs to know.</p>
   <div class="h-cta"><a class="btn btn-primary btn-lg arrow" href="/login"><?= cfg('demo_mode') ? 'Open the demo school' : 'Login' ?></a><a class="btn btn-lg" href="/signup">Register your school</a></div>
   <ul class="h-points"><li>No app to install</li><li>Parents only need e-mail</li><li>Works on basic phones</li></ul>
+  <div class="h-art"><?php foreach (['home-lectures' => 'Watch lectures', 'home-tests' => 'Take MCQ tests', 'home-parents' => 'Parents stay informed'] as $img => $cap) echo '<figure><img src="' . e(site_picture($img)) . '" alt=""><figcaption>' . $cap . '</figcaption></figure>'; ?></div>
 
   <div class="board">
     <div class="board-top"><b><?= cfg('demo_mode') ? 'Today at Demo Public School' : 'A school day at a glance' ?></b><div class="legend"><span class="ok">Marked</span><span class="abs">Absent found</span><span class="live">In progress</span></div></div>
@@ -41,6 +42,15 @@ $board = [
   <div><b data-count><?= number_format($schools) ?></b><span>active <?= cfg('demo_mode') ? 'demo ' : '' ?>school<?= $schools === 1 ? '' : 's' ?></span></div>
 </div></section>
 <?php endif; ?>
+
+<?= gallery_section('life at school', 'One portal, every part of the day', [
+    ['classroom', 'In the classroom', 'Each teacher marks attendance for their own period.'],
+    ['attendance', 'Attendance in a minute', 'Present, absent or late, saved at once for the school to see.'],
+    ['onlineclass', 'Video lectures', 'Students watch lessons again and revise whenever they like.'],
+    ['examhall', 'MCQ tests and exams', 'Timed tests with marks, plus exam results and report cards.'],
+    ['parents', 'Parents at home', 'An e-mail reaches the parent when a child is marked absent.'],
+    ['library', 'Library and homework', 'Books issued, homework submitted and checked in one place.'],
+]) ?>
 
 <section class="section"><div class="container">
   <?= section_head('The problem we fix', 'A paper register cannot keep up', 'What changes when the register, the homework and the parent are connected.') ?>
@@ -117,6 +127,9 @@ $board = [
     <?php endforeach; ?>
   </div>
 </div></section>
+
+<?= story_section('campus', 'for the whole school', 'The gate, the office and the classroom, connected', 'Principals, teachers, students and parents each see their own side of the same school day.',
+    ['One login for each person, with only what they need', 'Timetable, holidays, leave and substitute teachers', 'Fees, admissions, certificates, library and transport'], false, 'section') ?>
 
 <section class="section"><div class="container">
   <?= section_head('Getting started', 'Four periods to go live', 'Think of it as one short school morning.') ?>

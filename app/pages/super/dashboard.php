@@ -17,4 +17,5 @@ dash_header('Platform overview');
 <div class="card"><div class="card-head"><h3>Recent activity</h3><a class="btn btn-sm" href="/super/audit">Audit log</a></div>
   <div class="table-wrap"><table><?php foreach ($recent as $r) echo '<tr><td>' . e(fmt_date($r['created_at'], 'd M h:i A')) . '</td><td>' . e($r['uname'] ?? 'guest') . '</td><td>' . e($r['action']) . '</td></tr>'; ?></table></div></div>
 </div>
+<?= dashboard_charts('super_admin') ?>
 <?php dash_footer(); ?>

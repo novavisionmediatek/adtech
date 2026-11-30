@@ -124,6 +124,7 @@ function save_uploads(string $field, string $dir, array $exts, int $max): array 
     return $out;
 }
 function delete_lecture(array $l): void {
+    lecture_extras_delete((int)$l['id']);
     foreach (q("SELECT file_path FROM lecture_items WHERE lecture_id=? AND kind='file'", [$l['id']]) as $i) @unlink(UPLOAD_DIR . '/' . $i['file_path']);
     run('DELETE FROM lecture_items WHERE lecture_id=?', [$l['id']]); run('DELETE FROM lectures WHERE id=?', [$l['id']]);
 }
@@ -149,15 +150,17 @@ function youtube_video(string $url): ?array {
     if (is_string($t) && preg_match('/^(?:(\d{1,2})h)?(?:(\d{1,4})m)?(?:(\d{1,6})s?)?$/', $t, $m)) $start = (int)($m[1] ?? 0) * 3600 + (int)($m[2] ?? 0) * 60 + (int)($m[3] ?? 0);
     return [$id, $start];
 }
-/** Button that plays a YouTube video in a pop-up (see app.js) - the viewer stays on the portal. */
-function youtube_button(array $video, string $title, string $class, string $inner): string {
-    return '<button type="button" class="' . e($class) . '" data-yt="' . e($video[0]) . '" data-start="' . (int)$video[1] . '" data-title="' . e($title) . '">' . $inner . '</button>';
-}
-function lecture_items_links(array $items): string {
-    $o = '';
-    foreach ($items as $i) $o .= $i['kind'] === 'file'
-        ? '<a href="/file/lecture/' . (int)$i['id'] . '" target="_blank">' . e($i['file_name']) . '</a><br>'
-        : (($v = youtube_video((string)$i['url'])) ? youtube_button($v, 'Lecture video', 'btn btn-sm btn-accent yt-small', '&#9654; Play video') . '<br>' : '<a href="' . e($i['url']) . '" target="_blank" rel="noopener noreferrer">' . e(mb_strimwidth(preg_replace('#^https?://#', '', (string)$i['url']), 0, 40, '...')) . ' &#8599;</a><br>');
+/** Compact content list of one lecture for tables: videos open in the portal's player, other items in a new tab. */
+function lecture_items_links(array $items, string $lectureTitle = 'Lecture video'): string {
+    $o = ''; $names = item_names(array_column($items, 'id')); $videos = 0;
+    foreach ($items as $i) {
+        $name = $names[$i['id']] ?? '';
+        if ($m = playable($i)) { $videos++; $title = $name !== '' ? $name : $lectureTitle . ($videos > 1 ? ' - part ' . $videos : '');
+            $o .= play_button($m, ['title' => $title], 'btn btn-sm btn-accent yt-small', '&#9654; ' . e($name !== '' ? mb_strimwidth($name, 0, 34, '...') : 'Play video' . ($videos > 1 ? ' ' . $videos : ''))) . '<br>'; continue; }
+        $o .= $i['kind'] === 'file'
+            ? '<a href="/file/lecture/' . (int)$i['id'] . '" target="_blank">' . e($name !== '' ? $name : $i['file_name']) . '</a><br>'
+            : '<a href="' . e($i['url']) . '" target="_blank" rel="noopener noreferrer">' . e($name !== '' ? $name : mb_strimwidth(preg_replace('#^https?://#', '', (string)$i['url']), 0, 40, '...')) . ' &#8599;</a><br>';
+    }
     return $o ?: '-';
 }
 function q(string $sql, array $p = []): array { $s = db()->prepare($sql); $s->execute($p); return $s->fetchAll(); }

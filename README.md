@@ -39,6 +39,8 @@ For real delivery edit `config.php` → `smtp` (host, port, user, app-password) 
 | Library, transport | admin; students/parents view |
 | SMS / WhatsApp alerts (needs a provider in `config.php`; only for parents who agree) | parents, admin log |
 | Hindi interface (menus and common screens; dictionary in `app/lang_hi.php`) | everyone |
+| MCQ tests with timer and marks (one per lecture; opens after the video) | faculty write them; every role sees tests and marks |
+| Lectures by subject, period or date; portal video player | everyone |
 | Government report, backup, system check | super admin |
 
 **Backups:** a database copy is saved daily in `data/backups/`. Download it, and the uploaded files, from Super Admin > Backup.

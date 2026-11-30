@@ -11,6 +11,13 @@ $groups = [
 ?>
 <section class="page-hero"><div class="container"><h1>Features</h1><p>Built around how Indian schools actually work.</p></div></section>
 
+<?= gallery_section('see it', 'Features in pictures', [
+    ['attendance', 'Period-wise attendance', 'Marked by the teacher of that period.'],
+    ['onlineclass', 'Lectures that play here', 'Videos open in the portal, by subject or period.'],
+    ['examhall', 'Timed MCQ tests', 'The test opens after the lecture video.'],
+    ['results', 'Marks and report cards', 'Results for students and parents, ready to print.'],
+], 'section alt') ?>
+
 <section class="section"><div class="container">
   <?= section_head('the big four', 'What makes it different') ?>
   <div class="values v4">
@@ -63,6 +70,9 @@ $groups = [
     <div><b>7 days</b><span>edit window with full audit trail</span></div>
   </div>
 </div></section>
+
+<?= story_section('parents', 'for families', 'Parents stay in the picture', 'A parent sees attendance, homework, test marks, results, fees and notices for each child.',
+    ['Absence alert by e-mail', 'SMS or WhatsApp only if the parent agrees and the school connects a provider', 'Leave can be requested online'], false, 'section') ?>
 
 <section class="section alt"><div class="container">
   <?= section_head('questions', 'Features - FAQ') ?>

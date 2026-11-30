@@ -1,7 +1,7 @@
 <?php
 $kids = my_children(); $sel = (int)inp('s', (string)($kids[0]['id'] ?? 0)); $child = null;
 foreach ($kids as $k) if ((int)$k['id'] === $sel) $child = $k;
-$tabs = ['attendance' => 'Attendance', 'homework' => 'Homework', 'results' => 'Results', 'lectures' => 'Lectures', 'timetable' => 'Timetable', 'fees' => 'Fees', 'leave' => 'Leave', 'certificates' => 'Certificates', 'campus' => 'Library & bus'];
+$tabs = ['attendance' => 'Attendance', 'homework' => 'Homework', 'tests' => 'Tests (MCQ)', 'results' => 'Results', 'lectures' => 'Lectures', 'timetable' => 'Timetable', 'fees' => 'Fees', 'leave' => 'Leave', 'certificates' => 'Certificates', 'campus' => 'Library & bus'];
 $tab = isset($tabs[inp('tab')]) ? inp('tab') : 'attendance';
 if (is_post() && $child) {
     try {
@@ -31,6 +31,14 @@ if (!$kids) { echo '<div class="card muted center">No child is linked to your ac
 <?php elseif ($tab === 'leave'): echo leave_panel((int)me()['id'], $child, '/parent?s=' . (int)$child['id'] . '&tab=leave'); ?>
 <?php elseif ($tab === 'certificates'): echo view_certificates($child); ?>
 <?php elseif ($tab === 'campus'): echo view_campus($child); ?>
-<?php elseif ($tab === 'lectures'): ?><div class="card"><h3>Lectures for Class <?= e(cls($child)) ?></h3><?= view_lectures((int)$child['class_id']) ?></div>
+<?php elseif ($tab === 'tests'):
+    $z = inp('test') ? quiz_row((int)inp('test')) : null;
+    if ($z && ((int)$z['class_id'] !== (int)$child['class_id'] || (int)$z['school_id'] !== (int)$child['school_id'])) $z = null;
+    quiz_expire(); $att = $z ? quiz_attempt((int)$z['id'], (int)$child['id']) : null;
+    if ($z): ?><div class="card"><div class="card-head"><h3><?= e($z['title']) ?> &middot; <?= e($child['name']) ?></h3><a class="btn btn-sm" href="/parent?s=<?= (int)$child['id'] ?>&amp;tab=tests">&larr; All tests</a></div><p class="muted"><?= e($z['sname']) ?> &middot; lecture: <?= e($z['ltitle']) ?> &middot; <?= e(quiz_info($z)) ?></p>
+      <?php if ($att && $att['submitted_at'] !== null): $r = quiz_result($att, (int)$z['pass_pct']); ?><div class="rings"><?= ring((float)$r['pct'], $r['result'], (int)$att['score'] . ' of ' . (int)$att['total'] . ' marks, grade ' . $r['grade']) ?></div><?= quiz_review_html((int)$z['id'], $att) ?>
+      <?php else: ?><p class="muted">Questions and answers are shown here after your child has submitted the test.</p><?php endif; ?></div>
+    <?php else: echo quiz_student_list($child, 'parent'); endif; ?>
+<?php elseif ($tab === 'lectures'): ?><div class="card"><h3>Lectures for Class <?= e(cls($child)) ?></h3><?= view_lectures((int)$child['class_id'], (int)$child['id'], 'parent') ?></div>
 <?php else: ?><div class="card"><h3>Timetable &middot; Class <?= e(cls($child)) ?></h3><?= view_timetable((int)$child['class_id']) ?></div><?php endif; endif; ?>
 <?php dash_footer(); ?>

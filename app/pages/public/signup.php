@@ -26,6 +26,7 @@ $v = fn(string $k) => e($f[$k] ?? '');
 public_header('Register your school');
 ?>
 <section class="page-hero"><div class="container"><h1>Register your school</h1><p>Takes two minutes. Your account is activated after verification.</p></div></section>
+<div class="form-art"><?= scene('campus', 'A school building') ?></div>
 <section class="auth wide"><div class="card">
   <?php if ($err): ?><div class="alert alert-err" style="width:auto"><?= e($err) ?></div><?php endif; ?>
   <form method="post"><?= csrf_field() ?>

@@ -31,4 +31,5 @@ dash_header('My day', '<a class="btn btn-sm btn-primary" href="/faculty/export">
 </div>
 <?= upcoming_holidays_html(sid()) ?>
 <div class="card"><h3>Notices</h3><?= notices_html(notices_for(sid(), 3)) ?></div>
+<?= dashboard_charts('faculty') ?>
 <?php dash_footer(); ?>

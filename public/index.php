@@ -41,6 +41,12 @@ if ($first === 'blogimg') { // public blog images (stored outside the web root, 
     header('Content-Type: ' . $types[pathinfo($n, PATHINFO_EXTENSION)]); header('Cache-Control: public, max-age=604800'); header('Content-Length: ' . filesize($f));
     readfile($f); exit;
 }
+if ($first === 'siteimg') { // website pictures uploaded by the super admin (name must be one we created)
+    $n = $seg[1] ?? ''; $f = UPLOAD_DIR . '/site/' . $n;
+    if (!preg_match('/^[a-z][a-z-]*-[a-f0-9]{12}\.(jpg|png|webp)$/', $n) || !is_file($f)) render_error(404, 'Image not found', 'This image does not exist.');
+    header('Content-Type: ' . ['jpg' => 'image/jpeg', 'png' => 'image/png', 'webp' => 'image/webp'][pathinfo($n, PATHINFO_EXTENSION)]); header('Cache-Control: public, max-age=604800'); header('Content-Length: ' . filesize($f));
+    readfile($f); exit;
+}
 if ($first === 'logout') { $_SESSION = []; session_destroy(); session_start(); flash('You have been logged out.'); redirect('login'); }
 
 $public = ['' => 'home', 'about' => 'about', 'features' => 'features', 'compliance' => 'compliance', 'contact' => 'contact', 'blog' => 'blog',

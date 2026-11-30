@@ -4,7 +4,7 @@ declare(strict_types=1);
  * Tables for: password reset, exams, leave requests, homework submissions, alerts, fees, admissions,
  * certificates, library and transport. Created automatically (SQLite and MySQL) - no manual upgrade needed.
  */
-const SCHEMA_VERSION = '2';
+const SCHEMA_VERSION = '3';
 
 /** SQL statements that create the extra tables in the chosen database dialect. */
 function extra_schema(bool $mysql): array {
@@ -12,6 +12,13 @@ function extra_schema(bool $mysql): array {
     $n = $mysql ? 'INT UNSIGNED' : 'INTEGER';
     // table => [columns, [index name => columns]]
     $t = [
+        'quizzes' => ["id $id, school_id $n NOT NULL, lecture_id $n NOT NULL, faculty_id $n NOT NULL, title VARCHAR(150) NOT NULL, minutes INT NOT NULL DEFAULT 10, pass_pct INT NOT NULL DEFAULT 33, published INT NOT NULL DEFAULT 0, created_at DATETIME NOT NULL, UNIQUE (lecture_id)", ['quiz_school' => 'school_id', 'quiz_faculty' => 'faculty_id']],
+        'quiz_questions' => ["id $id, quiz_id $n NOT NULL, sort_no INT NOT NULL DEFAULT 0, question VARCHAR(1000) NOT NULL, opt_a VARCHAR(500) NOT NULL, opt_b VARCHAR(500) NOT NULL, opt_c VARCHAR(500) NULL, opt_d VARCHAR(500) NULL, correct CHAR(1) NOT NULL, marks INT NOT NULL DEFAULT 1", ['qq_quiz' => 'quiz_id']],
+        'quiz_attempts' => ["id $id, quiz_id $n NOT NULL, student_id $n NOT NULL, started_at $n NOT NULL, deadline $n NOT NULL, submitted_at DATETIME NULL, score INT NULL, total INT NOT NULL, UNIQUE (quiz_id, student_id)", ['att_student' => 'student_id']],
+        'quiz_answers' => ["attempt_id $n NOT NULL, question_id $n NOT NULL, choice CHAR(1) NOT NULL, PRIMARY KEY (attempt_id, question_id)", []],
+        'lecture_info' => ["lecture_id $n NOT NULL PRIMARY KEY, period INT NOT NULL", []],
+        'lecture_item_names' => ["item_id $n NOT NULL PRIMARY KEY, name VARCHAR(150) NOT NULL", []],
+        'lecture_watched' => ["lecture_id $n NOT NULL, student_id $n NOT NULL, watched_at DATETIME NOT NULL, PRIMARY KEY (lecture_id, student_id)", []],
         'app_meta' => ["k VARCHAR(40) NOT NULL PRIMARY KEY, v VARCHAR(100) NOT NULL", []],
         'throttle' => ["id $id, bucket VARCHAR(190) NOT NULL, at_time $n NOT NULL", ['throttle_b' => 'bucket, at_time']],
         'password_resets' => ["id $id, user_id $n NOT NULL, token_hash CHAR(64) NOT NULL, expires_at $n NOT NULL, used INT NOT NULL DEFAULT 0, created_at DATETIME NOT NULL", ['reset_token' => 'token_hash']],

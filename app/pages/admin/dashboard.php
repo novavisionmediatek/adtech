@@ -39,4 +39,5 @@ dash_header('School overview');
     if (!$low) echo empty_row(3, 'Everyone is above the threshold.'); ?></table></div></div>
 </div>
 <div class="card"><h3>Notices</h3><?= notices_html(notices_for($s, 3)) ?> <a class="btn btn-sm" href="/admin/notices">Manage notices</a></div>
+<?= dashboard_charts('school_admin') ?>
 <?php dash_footer(); ?>

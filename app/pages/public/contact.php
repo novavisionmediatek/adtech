@@ -37,6 +37,8 @@ public_header('Contact us');
   </div>
 </div></section>
 
+<?= story_section('support', 'we are listening', 'Tell us what your school needs', 'Send a message with the form above. Mention your school, your city and what you would like to see.', [], true, 'section') ?>
+
 <section class="section alt"><div class="container">
   <?= section_head('how can we help', 'Pick what describes you best') ?>
   <div class="values v4">

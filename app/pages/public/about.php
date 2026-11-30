@@ -1,6 +1,9 @@
 <?php public_header('About us', 'Why we are building a simple, secure portal for Indian schools - our mission, values and roadmap.'); ?>
 <section class="page-hero"><div class="container"><h1>About <?= e(cfg('app_name')) ?></h1><p>A simple, secure bridge between schools, teachers, students and parents.</p></div></section>
 
+<?= story_section('campus', 'who we are for', 'Made for everyday school life', 'VidyaSetu brings the records a school keeps every day into one simple place that works in a browser, on a phone or a computer.',
+    ['No app to install', 'Works for one class or a whole school', 'Data of one school is never shown to another']) ?>
+
 <section class="section"><div class="container split">
   <div class="prose">
     <span class="kicker" style="text-align:left">our mission</span>
@@ -17,6 +20,12 @@
     <div class="callout"><b>Honest note:</b> <?= e(cfg('app_name')) ?> is a young product. <?= cfg('demo_mode') ? 'This site runs on demo data so you can try every dashboard safely. ' : '' ?>We would rather earn trust with a small successful pilot than make big promises.</div>
   </div>
 </div></section>
+
+<?= gallery_section('people first', 'Who it helps', [
+    ['classroom', 'Teachers', 'Less paperwork: attendance, homework, lectures and marks in one place.'],
+    ['parents', 'Parents', 'Know about attendance, homework, results and fees without visiting the school.'],
+    ['office', 'School leaders', 'See today at a glance and download reports for inspections.'],
+]) ?>
 
 <section class="section alt"><div class="container">
   <?= section_head('what we believe', 'Our values') ?>
@@ -36,6 +45,9 @@
     <div><h3>Your data, portable</h3><p>Attendance can be exported as CSV at any time. A school is never locked in.</p></div>
   </div>
 </div></section>
+
+<?= story_section('teamwork', 'how we work', 'We build with schools', 'We would rather start with a small pilot, listen to the people who use the portal and improve it step by step.',
+    ['Start with one or two classes', 'Collect feedback from teachers and parents', 'Grow only when it works well'], true, 'section') ?>
 
 <section class="section alt"><div class="container">
   <?= section_head('where we are going', 'Roadmap', 'What exists today, and what we plan next. Priorities will follow what pilot schools ask for.') ?>
