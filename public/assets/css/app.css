@@ -1,4 +1,4 @@
-/* ===== VidyaSetu – "School Day" design system =====
+/* ===== IND – "School Day" design system =====
    Navy, indigo and pink. Layout is built around the school day: day board, periods, timetable and register. */
 :root{
   --night:#130d2e;--night2:#1a1531;--slate:#252a4e;--indigo:#6c63ff;--lav:#b9c0ff;--pink:#ff5c8a;
@@ -689,3 +689,7 @@ i.ok{background:linear-gradient(90deg,#2cc58a,#12915f)}i.mid{background:linear-g
 .pic-view{aspect-ratio:640/420;background:var(--paper2)}.pic-view img{width:100%;height:100%;object-fit:cover;display:block}
 .pic-body{display:flex;flex-direction:column;gap:10px;padding:14px;flex:1}.pic-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.pic-body small{color:var(--muted)}
 .pic-body form{display:flex;flex-direction:column;gap:8px;margin:0}.pic-body form:first-of-type{margin-top:auto}
+/* ---------- logo with tagline ---------- */
+.brand small{display:block;max-width:180px;white-space:normal;line-height:1.25;font-size:9.5px;font-weight:600;letter-spacing:0;text-transform:none;opacity:.75;margin-top:2px}
+.sidebar .brand small{display:block}.la-tag{margin:0 0 16px!important;font-size:13px!important;font-weight:800;letter-spacing:.04em}
+.h-hero .tag{max-width:100%}

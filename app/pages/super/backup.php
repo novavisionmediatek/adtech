@@ -14,7 +14,7 @@ if (is_post()) {
             if (!preg_match(BACKUP_NAME, $n) || !is_file(BACKUP_DIR . '/' . $n)) throw new RuntimeException('That backup no longer exists.');
             audit('backup_downloaded', $n); $send($n);
         }
-        if ($a === 'files') { audit('backup_files_downloaded'); stream_zip(UPLOAD_DIR, 'vidyasetu-files-' . date('Ymd') . '.zip'); }
+        if ($a === 'files') { audit('backup_files_downloaded'); stream_zip(UPLOAD_DIR, 'ind-files-' . date('Ymd') . '.zip'); }
     } catch (Throwable $x) { flash('Backup failed: ' . $x->getMessage(), 'err'); }
     redirect('super/backup');
 }
@@ -30,7 +30,7 @@ dash_header('Backup');
   <p class="small muted" style="margin:14px 0 0">A backup contains personal data of students and staff. Store it safely and share it with nobody.</p></div>
 <div class="card"><h3>Automatic backup <?= cfg('auto_backup', true) ? badge('On', 'green') : badge('Off', 'red') ?></h3>
   <p class="muted">The database is saved once a day, on the first visit of the day. The newest <?= BACKUP_KEEP['auto'] ?> daily copies are kept on the server.</p>
-  <p class="small muted" style="margin:0">To restore: <?= is_mysql() ? 'unzip the <code>.sql.gz</code> file and import it with phpMyAdmin.' : 'unzip the <code>.sqlite.gz</code> file, stop the portal, and save it as <code>data/vidyasetu.sqlite</code> (delete the files ending in <code>-wal</code> and <code>-shm</code>).' ?> Unzip the files backup into <code>data/uploads</code>.</p></div>
+  <p class="small muted" style="margin:0">To restore: <?= is_mysql() ? 'unzip the <code>.sql.gz</code> file and import it with phpMyAdmin.' : 'unzip the <code>.sqlite.gz</code> file, stop the portal, and save it as <code>data/' . basename(DB_FILE) . '</code> (delete the files ending in <code>-wal</code> and <code>-shm</code>).' ?> Unzip the files backup into <code>data/uploads</code>.</p></div>
 </div>
 <div class="card"><h3>Saved on the server</h3><div class="table-wrap"><table class="stack"><tr><th>Date and time</th><th>Kind</th><th>Size</th><th></th></tr>
 <?php foreach ($page as $b): ?><tr><td class="who-cell"><b><?= e(date('d M Y, h:i A', $b['time'])) ?></b></td><td data-label="Kind"><?= badge($b['kind'] === 'auto' ? 'Automatic' : 'Manual', $b['kind'] === 'auto' ? 'blue' : 'gray') ?></td><td data-label="Size"><?= e(size_label((int)$b['size'])) ?></td>

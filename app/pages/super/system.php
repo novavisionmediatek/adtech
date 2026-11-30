@@ -13,7 +13,7 @@ $missing = [];
 foreach (array_merge(['schools', 'users', 'faculty', 'classes', 'subjects', 'students', 'timetable', 'attendance', 'absence_alerts', 'homework', 'notices', 'outbox', 'posts', 'jobs', 'applications', 'messages', 'audit', 'lectures', 'lecture_items', 'homework_status', 'holidays', 'faculty_leave', 'substitutions', 'faculty_attendance'], extra_tables()) as $t)
     try { db()->query("SELECT 1 FROM $t LIMIT 1"); } catch (PDOException) { $missing[] = $t; }
 $add('Database', 'Connection', 'ok', is_mysql() ? 'MySQL ' . db()->getAttribute(PDO::ATTR_SERVER_VERSION) : 'SQLite (file in data/)');
-$add('Database', 'Tables', $missing ? 'bad' : 'ok', $missing ? 'Missing: ' . implode(', ', $missing) . ' - import database/vidyasetu_mysql.sql' : 'All tables are present');
+$add('Database', 'Tables', $missing ? 'bad' : 'ok', $missing ? 'Missing: ' . implode(', ', $missing) . ' - import database/ind_mysql.sql' : 'All tables are present');
 
 $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
 $base = (string)cfg('base_url'); $host = (string)($_SERVER['HTTP_HOST'] ?? '');

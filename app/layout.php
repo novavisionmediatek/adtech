@@ -5,6 +5,8 @@ const FONT_LINK = '<link rel="preconnect" href="https://fonts.googleapis.com"><l
     '<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">';
 
 /* ---------- small UI helpers ---------- */
+/** Logo mark, portal name and tagline. */
+function brand_html(): string { $n = (string)cfg('app_name'); return '<span class="brand-mark">' . e(mb_substr($n, 0, 1)) . '</span><span>' . e($n) . '<small>' . e(cfg('tagline')) . '</small></span>'; }
 /** Address of a file in public/ with its change time, so caches fetch the new one after an update. */
 function asset(string $path): string { $f = ROOT . '/public' . $path; return $path . (is_file($f) ? '?v=' . filemtime($f) : ''); }
 function flash_html(): string {
@@ -60,7 +62,7 @@ function public_header(string $title, string $desc = ''): void {
     echo '<div class="topline"><div class="container"><span>' . (cfg('demo_mode') ? 'Demo portal &middot; all names and records are sample data' : e(cfg('tagline'))) . '</span>' .
         '<span><a href="/compliance">Security</a><a href="mailto:' . e(cfg('admin_email')) . '">' . e(cfg('admin_email')) . '</a></span></div></div>' .
         '<header class="site-header"><div class="container nav-wrap">' .
-        '<a class="brand" href="/"><span class="brand-mark">V</span><span>' . e($app) . '<small>School Portal</small></span></a>' .
+        '<a class="brand" href="/">' . brand_html() . '</a>' .
         '<input type="checkbox" id="navtoggle" class="navtoggle"><label for="navtoggle" class="burger" aria-label="Menu">&#9776;</label><nav class="main-nav">';
     foreach ($nav as $k => $l) { echo '<a href="/' . $k . '"' . ($first === $k ? ' class="active"' : '') . '>' . e($l) . '</a>'; }
     echo '<div class="nav-actions">';
@@ -70,8 +72,8 @@ function public_header(string $title, string $desc = ''): void {
 }
 function public_footer(): void {
     $app = e(cfg('app_name'));
-    echo '</main><footer class="site-footer"><div class="periodbar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="container foot-grid"><div><div class="brand light"><span class="brand-mark">V</span><span>' . $app . '</span></div>' .
-        '<p>' . e(cfg('tagline')) . '. Built for schools, teachers, students and parents across India.</p></div>' .
+    echo '</main><footer class="site-footer"><div class="periodbar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="container foot-grid"><div><div class="brand light">' . brand_html() . '</div>' .
+        '<p>Built for schools, teachers, students and parents across India.</p></div>' .
         '<div><h4>Portal</h4><a href="/features">Features</a><a href="/compliance">Compliance &amp; Security</a><a href="/login">Login</a><a href="/signup">Register your school</a><a href="/admission">Apply for admission</a></div>' .
         '<div><h4>Company</h4><a href="/about">About</a><a href="/blog">Blog</a><a href="/careers">Careers</a><a href="/contact">Contact</a></div>' .
         '<div><h4>Legal</h4><a href="/privacy">Privacy &amp; Data Protection</a><a href="/privacy#terms">Terms of use</a></div></div>' .
@@ -104,7 +106,7 @@ function dash_header(string $title, string $actions = ''): void {
     $newAdm = $u['role'] === 'school_admin' ? (int)val("SELECT COUNT(*) FROM admissions WHERE school_id=? AND status='new'", [$u['school_id']]) : 0;
     echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' .
         '<title>' . e($title) . ' | ' . $app . '</title>' . FONT_LINK . '<link rel="stylesheet" href="' . asset('/assets/css/app.css') . '"></head><body class="dash">';
-    echo '<input type="checkbox" id="sidetoggle" class="navtoggle"><aside class="sidebar"><a class="brand light" href="/"><span class="brand-mark">V</span><span>' . $app . '</span></a>';
+    echo '<input type="checkbox" id="sidetoggle" class="navtoggle"><aside class="sidebar"><a class="brand light" href="/">' . brand_html() . '</a>';
     echo '<div class="who"><b>' . e($u['name']) . '</b><span>' . e(ROLE_LABEL[$u['role']]) . ($u['school_name'] ? ' &middot; ' . e($u['school_name']) : '') . '</span></div><nav>';
     $navPath = ['student/test' => 'student/tests', 'faculty/quiz' => 'faculty/lectures', 'faculty/lecture_edit' => 'faculty/lectures'][$path] ?? $path;
     foreach (nav_for($u['role']) as [$href, $label, $icon]) {

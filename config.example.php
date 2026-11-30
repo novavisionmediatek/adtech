@@ -1,22 +1,22 @@
 <?php
 // Copy this file to config.php and fill in your own values. Never put real passwords in this example file.
 // ---------------------------------------------------------------
-//  VidyaSetu – configuration (edit this file, no code change needed)
+//  IND – configuration (edit this file, no code change needed)
 // ---------------------------------------------------------------
 return [
-    'app_name'   => 'VidyaSetu',
-    'tagline'    => 'One portal for attendance, homework & parent communication',
+    'app_name'   => 'IND',
+    'tagline'    => 'Innovative Network for Digital Education',
     'base_url'   => 'http://localhost:8000',
     'timezone'   => 'Asia/Kolkata',
-    'admin_email'=> 'support@vidyasetu.test',   // receives "Contact us" messages
+    'admin_email'=> 'support@ind.test',   // receives "Contact us" messages
     'demo_mode'  => true,                         // shows demo logins on the login page
     'demo_password' => '',                        // password of the sample accounts; empty = a random one (data/demo_password.txt)
 
     // Database: 'sqlite' (default, zero setup, file in data/) or 'mysql' (MySQL 8 / MariaDB 10.5+).
-    // For mysql: import database/vidyasetu_mysql.sql (+ optional vidyasetu_demo_data.sql) once, then fill these in.
+    // For mysql: import database/ind_mysql.sql once, then fill these in.
     'db' => [
         'driver' => 'sqlite',
-        'host' => '127.0.0.1', 'port' => 3306, 'name' => 'vidyasetu', 'user' => 'root', 'pass' => '',
+        'host' => '127.0.0.1', 'port' => 3306, 'name' => 'ind', 'user' => 'root', 'pass' => '',
     ],
 
     // Minimum attendance % (Indian schools commonly use 75%)
@@ -61,6 +61,6 @@ return [
     'smtp' => [
         'host' => '', 'port' => 587, 'secure' => 'tls',
         'user' => '', 'pass' => '',
-        'from' => 'noreply@vidyasetu.test', 'from_name' => 'VidyaSetu',
+        'from' => 'noreply@ind.test', 'from_name' => 'IND',
     ],
 ];

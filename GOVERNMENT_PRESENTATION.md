@@ -1,7 +1,7 @@
-# VidyaSetu – School Management Portal
+# IND – Innovative Network for Digital Education
 ### Proposal / presentation notes for Government & Education Department
 
-> Placeholder name "VidyaSetu" can be changed in `config.php`. Demo data is fictional.
+> The name and tagline are set in `config.php`. Demo data is fictional.
 
 ## 1. Problem
 - Attendance is recorded once a day on paper; period-wise bunking is invisible.

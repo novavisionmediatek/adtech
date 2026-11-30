@@ -1,4 +1,4 @@
-# VidyaSetu – School Management Portal
+# IND – Innovative Network for Digital Education
 
 PHP 8 + SQLite, no external dependencies.
 
@@ -17,7 +17,7 @@ All demo accounts share one password. Set it as `demo_password` in `config.php` 
 
 | Role | Login |
 |---|---|
-| Super Admin | superadmin@vidyasetu.test |
+| Super Admin | superadmin@ind.test (older databases: superadmin@vidyasetu.test) |
 | School Admin | admin@dps.test |
 | Faculty | anita.verma@dps.test (also rakesh.kumar@, suman.gupta@ ... @dps.test) |
 | Student | DPS-6A01 (Student ID, not e-mail) |
@@ -59,9 +59,9 @@ See **GOVERNMENT_PRESENTATION.md** for the proposal / demo script.
 
 SQLite is the default (no setup). To run on MySQL 8 / MariaDB 10.5+:
 
-1. Create a database in your hosting panel (hPanel > Databases), open phpMyAdmin, select that database, then Import `database/vidyasetu_mysql.sql` (no CREATE DATABASE needed).
+1. Create a database in your hosting panel (hPanel > Databases), open phpMyAdmin, select that database, then Import `database/ind_mysql.sql` (no CREATE DATABASE needed).
 2. Optional demo data: `database/vidyasetu_demo_data.sql` (kept only on the developer's computer, not on GitHub, because it contains password hashes).
-3. In `config.php` set `'db' => ['driver' => 'mysql', 'host' => ..., 'name' => 'vidyasetu', 'user' => ..., 'pass' => ...]`
+3. In `config.php` set `'db' => ['driver' => 'mysql', 'host' => ..., 'name' => 'ind', 'user' => ..., 'pass' => ...]`
 4. Enable the `pdo_mysql` PHP extension (already on in the bundled PHP 8.3) and restart the server.
 
 Uploaded files (homework, lectures, resumes) always stay on disk in `data/uploads/`; only their names/paths are in the database.

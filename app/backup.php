@@ -6,7 +6,7 @@ declare(strict_types=1);
  */
 const BACKUP_DIR = DATA_DIR . '/backups';
 const BACKUP_KEEP = ['auto' => 14, 'manual' => 10];
-const BACKUP_NAME = '/^vidyasetu-\d{8}-\d{6}-(auto|manual)-[a-f0-9]{8}\.(sqlite|sql)\.gz$/';
+const BACKUP_NAME = '/^(?:ind|vidyasetu)-\d{8}-\d{6}-(auto|manual)-[a-f0-9]{8}\.(sqlite|sql)\.gz$/';
 
 function backup_dir(): string {
     if (!is_dir(BACKUP_DIR)) mkdir(BACKUP_DIR, 0770, true);
@@ -17,7 +17,7 @@ function backup_dir(): string {
 function backup_database(string $kind = 'manual'): string {
     @set_time_limit(0);
     $mysql = is_mysql();
-    $name = 'vidyasetu-' . date('Ymd-His') . "-$kind-" . bin2hex(random_bytes(4)) . ($mysql ? '.sql.gz' : '.sqlite.gz');
+    $name = 'ind-' . date('Ymd-His') . "-$kind-" . bin2hex(random_bytes(4)) . ($mysql ? '.sql.gz' : '.sqlite.gz');
     $path = backup_dir() . '/' . $name; $part = $path . '.part';
     $gz = gzopen($part, 'wb6'); if (!$gz) throw new RuntimeException('Cannot write into data/backups.');
     try {
@@ -36,7 +36,7 @@ function backup_database(string $kind = 'manual'): string {
 function backup_mysql_into($gz): void {
     $pdo = db();
     $pdo->exec('START TRANSACTION WITH CONSISTENT SNAPSHOT');
-    gzwrite($gz, "-- VidyaSetu backup " . date('c') . "\nSET NAMES utf8mb4;\nSET FOREIGN_KEY_CHECKS=0;\n");
+    gzwrite($gz, "-- " . cfg('app_name') . " backup " . date('c') . "\nSET NAMES utf8mb4;\nSET FOREIGN_KEY_CHECKS=0;\n");
     foreach ($pdo->query("SHOW FULL TABLES WHERE Table_type='BASE TABLE'")->fetchAll(PDO::FETCH_NUM) as [$table]) {
         $t = '`' . str_replace('`', '``', $table) . '`';
         $create = $pdo->query("SHOW CREATE TABLE $t")->fetch(PDO::FETCH_NUM)[1];
@@ -54,11 +54,11 @@ function backup_mysql_into($gz): void {
 /** Existing backups, newest first. */
 function backup_list(): array {
     $out = [];
-    foreach (glob(BACKUP_DIR . '/vidyasetu-*.gz') ?: [] as $f) {
+    foreach (glob(BACKUP_DIR . '/*.gz') ?: [] as $f) {
         $n = basename($f); if (!preg_match(BACKUP_NAME, $n, $m)) continue;
         $out[] = ['name' => $n, 'kind' => $m[1], 'size' => filesize($f), 'time' => filemtime($f)];
     }
-    usort($out, fn($a, $b) => strcmp($b['name'], $a['name']));
+    usort($out, fn($a, $b) => strcmp(strstr($b['name'], '-'), strstr($a['name'], '-'))); // by date, whatever the prefix
     return $out;
 }
 /** One automatic backup per day, made after the first page of the day has been sent. */

@@ -1,7 +1,7 @@
 <?php public_header('About us', 'Why we are building a simple, secure portal for Indian schools - our mission, values and roadmap.'); ?>
 <section class="page-hero"><div class="container"><h1>About <?= e(cfg('app_name')) ?></h1><p>A simple, secure bridge between schools, teachers, students and parents.</p></div></section>
 
-<?= story_section('campus', 'who we are for', 'Made for everyday school life', 'VidyaSetu brings the records a school keeps every day into one simple place that works in a browser, on a phone or a computer.',
+<?= story_section('campus', 'who we are for', 'Made for everyday school life', cfg('app_name') . ' brings the records a school keeps every day into one simple place that works in a browser, on a phone or a computer.',
     ['No app to install', 'Works for one class or a whole school', 'Data of one school is never shown to another']) ?>
 
 <section class="section"><div class="container split">
@@ -9,7 +9,7 @@
     <span class="kicker" style="text-align:left">our mission</span>
     <h2 style="margin-top:0">Every child counted, every parent informed</h2>
     <p>In many schools the attendance register is still a paper book that is filled once a day. A child can be present in the morning and quietly leave after the second period &mdash; and nobody at home knows until the monthly report. Homework is shared in WhatsApp groups where it is buried within hours. Principals spend days adding up percentages by hand before an inspection.</p>
-    <p><b><?= e(cfg('app_name')) ?></b> (<i>Vidya</i> = learning, <i>Setu</i> = bridge) is a school management portal that fixes these everyday problems. Attendance is recorded <b>period by period and subject by subject</b>, homework and recorded lectures live in one place, and when a child is absent the parent gets an e-mail the same day.</p>
+    <p><b><?= e(cfg('app_name')) ?></b> (<?= e(cfg('tagline')) ?>) is a school management portal that fixes these everyday problems. Attendance is recorded <b>period by period and subject by subject</b>, homework and recorded lectures live in one place, and when a child is absent the parent gets an e-mail the same day.</p>
     <p>We built it for the realities of Indian schools: teachers who handle several classes, parents with one phone for the whole family, principals who must show clean records to education officers, and tight budgets that cannot afford heavy software.</p>
     <h3>Who it is for</h3>
     <ul class="check"><li><b>Principals &amp; school admins</b> &mdash; one place to run classes, staff, timetable, notices and reports.</li><li><b>Teachers</b> &mdash; a single day view for every period, across every class they teach.</li><li><b>Students</b> &mdash; their own attendance, homework, lectures and timetable.</li><li><b>Parents</b> &mdash; live visibility of each child, with instant absence alerts.</li><li><b>Education officers</b> &mdash; reliable, exportable, auditable attendance evidence.</li></ul>

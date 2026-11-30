@@ -1,4 +1,4 @@
-// VidyaSetu - small WordPress-style visual editor (no external libraries).
+// IND - small WordPress-style visual editor (no external libraries).
 // Turns <textarea data-editor> into: toolbar + visual area + "Code" (HTML) view. Output is sanitised again on the server.
 (function () {
   var ta = document.querySelector('textarea[data-editor]');

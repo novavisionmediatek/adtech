@@ -14,7 +14,7 @@ $board = [
 ];
 ?>
 <section class="h-hero"><div class="container">
-  <span class="tag"><i class="dot"></i>Built around the school day</span>
+  <span class="tag"><i class="dot"></i><?= e(cfg('tagline')) ?></span>
   <h1>Every period, <span class="mark">accounted for.</span></h1>
   <p><?= $app ?> gives your school one live picture: who is in which class, what was taught, and which parent needs to know.</p>
   <div class="h-cta"><a class="btn btn-primary btn-lg arrow" href="/login"><?= cfg('demo_mode') ? 'Open the demo school' : 'Login' ?></a><a class="btn btn-lg" href="/signup">Register your school</a></div>

@@ -4,7 +4,7 @@ declare(strict_types=1);
 function mail_wrap(string $title, string $body): string {
     $app = e(cfg('app_name'));
     return '<div style="font-family:Segoe UI,Arial,sans-serif;max-width:560px;margin:auto;border:1px solid #e4e4ef;border-radius:12px;overflow:hidden">' .
-        '<div style="background:#130d2e;color:#fff;border-bottom:5px solid #6c63ff;padding:16px 22px"><b style="font-size:18px">' . $app . '</b><div style="font-size:12px;opacity:.8">' . e($title) . '</div></div>' .
+        '<div style="background:#130d2e;color:#fff;border-bottom:5px solid #6c63ff;padding:16px 22px"><b style="font-size:18px">' . $app . '</b><div style="font-size:11px;opacity:.7">' . e(cfg('tagline')) . '</div><div style="font-size:12px;opacity:.8">' . e($title) . '</div></div>' .
         '<div style="padding:22px;color:#130d2e;font-size:14px;line-height:1.6">' . $body . '</div>' .
         '<div style="background:#f4f4f9;color:#636780;padding:12px 22px;font-size:11px">Automated message from ' . $app . '. Please do not reply.</div></div>';
 }

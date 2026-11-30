@@ -1,4 +1,4 @@
-// VidyaSetu - tiny progressive-enhancement script (no external libraries)
+// IND - tiny progressive-enhancement script (no external libraries)
 document.addEventListener('click', function (e) {
   var el = e.target.closest('[data-confirm]');
   if (el && !window.confirm(el.getAttribute('data-confirm'))) { e.preventDefault(); }

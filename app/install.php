@@ -64,7 +64,7 @@ function seed_demo(PDO $pdo): void {
             ->execute([$school, $role, $name, $email, strtolower($username), $phone, $pw]);
         return (int)$pdo->lastInsertId();
     };
-    $u(null, 'super_admin', 'Platform Administrator', 'superadmin@vidyasetu.test', 'superadmin@vidyasetu.test');
+    $u(null, 'super_admin', 'Platform Administrator', 'superadmin@ind.test', 'superadmin@ind.test');
 
     $pdo->prepare("INSERT INTO schools(name,code,udise,board,address,city,state,pincode,phone,email,principal,status) VALUES(?,?,?,?,?,?,?,?,?,?,?,'active')")
         ->execute(['Demo Public School', 'DPS', 'DEMO-0000001', 'CBSE', '12, Education Road', 'Lucknow', 'Uttar Pradesh', '226001', '0522-4000000', 'admin@dps.test', 'Dr. Meera Sharma']);

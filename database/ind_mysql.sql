@@ -1,8 +1,8 @@
 -- =====================================================================
---  VidyaSetu - School Management Portal
+--  IND - Innovative Network for Digital Education
 --  MySQL 8.0+ / MariaDB 10.5+ schema  (InnoDB, utf8mb4)
 --  Import: phpMyAdmin > select YOUR database (left side) > Import. Works on shared hosting
---          (no CREATE DATABASE / USE needed). CLI: mysql -u user -p dbname < vidyasetu_mysql.sql
+--          (no CREATE DATABASE / USE needed). CLI: mysql -u user -p dbname < ind_mysql.sql
 --
 --  NOTE: the app uses SQLite by default; set 'db' => driver mysql in config.php
 --  to use this schema (see README, section "Using MySQL").
@@ -357,11 +357,11 @@ SET FOREIGN_KEY_CHECKS = 1;
 --  Before importing, replace PUT_PASSWORD_HASH_HERE with the hash of YOUR
 --  password. Make one with:
 --      php -r "echo password_hash('your-own-password', PASSWORD_DEFAULT);"
---  Then log in as superadmin@vidyasetu.test. Unchanged, nobody can log in.
+--  Then log in as superadmin@ind.test. Unchanged, nobody can log in.
 --  Never commit a real hash to Git.
 -- ---------------------------------------------------------------------
 INSERT INTO users (school_id, role, name, email, username, password_hash, must_change)
-VALUES (NULL, 'super_admin', 'Super Admin', 'superadmin@vidyasetu.test', 'superadmin',
+VALUES (NULL, 'super_admin', 'Super Admin', 'superadmin@ind.test', 'superadmin',
         'PUT_PASSWORD_HASH_HERE', 1);
 
 -- ---------------------------------------------------------------------
