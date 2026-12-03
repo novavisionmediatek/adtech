@@ -9,8 +9,11 @@ define('DB_FILE', DATA_DIR . '/vidyasetu.sqlite');
 
 $GLOBALS['config'] = require ROOT . '/config.php';
 // The portal was renamed. A config.php that still holds the old standard texts shows the new ones; values you set yourself are kept.
-foreach (['app_name' => ['VidyaSetu', 'IND'], 'tagline' => ['One portal for attendance, homework & parent communication', 'Innovative Network for Digital Education'], 'admin_email' => ['support@vidyasetu.test', 'support@ind.test']] as $k => [$old, $new])
+foreach (['app_name' => ['VidyaSetu', 'IND'], 'admin_email' => ['support@vidyasetu.test', 'support@ind.test']] as $k => [$old, $new])
     if (($GLOBALS['config'][$k] ?? '') === $old) $GLOBALS['config'][$k] = $new;
+// brand texts (guidelines v1.0); older standard taglines are replaced, your own texts are kept
+if (in_array($GLOBALS['config']['tagline'] ?? '', ['', 'One portal for attendance, homework & parent communication', 'Innovative Network for Digital Education'], true)) $GLOBALS['config']['tagline'] = 'One Nation. One Platform. Connected Education.';
+$GLOBALS['config'] += ['full_name' => 'Innovative Network of Digital Education', 'owner' => 'Matrigyan Pvt. Ltd.'];
 foreach (['from' => ['noreply@vidyasetu.test', 'noreply@ind.test'], 'from_name' => ['VidyaSetu', 'IND']] as $k => [$old, $new])
     if (($GLOBALS['config']['smtp'][$k] ?? '') === $old) $GLOBALS['config']['smtp'][$k] = $new;
 require APP . '/lib.php';

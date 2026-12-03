@@ -303,14 +303,14 @@ function register_school(array $s, array $admin, string $status): int {
 
 /** Login URL, user ID and password as a small table, used inside account e-mails. */
 function credential_table(string $loginId, string $pass): string {
-    return '<table cellpadding="8" style="background:#f4f4f9;border-radius:8px;margin:6px 0"><tr><td>Login page</td><td><b><a href="' . e(cfg('base_url')) . '/login">' . e(cfg('base_url')) . '/login</a></b></td></tr>' .
+    return '<table cellpadding="8" style="background:#f6f8fc;border-radius:8px;margin:6px 0"><tr><td>Login page</td><td><b><a href="' . e(cfg('base_url')) . '/login">' . e(cfg('base_url')) . '/login</a></b></td></tr>' .
         '<tr><td>User ID</td><td><b>' . e($loginId) . '</b></td></tr><tr><td>Password</td><td><b style="font-family:Consolas,monospace;font-size:15px">' . e($pass) . '</b></td></tr></table>';
 }
 function mail_button(): string {
-    return '<p style="margin:18px 0"><a href="' . e(cfg('base_url')) . '/login" style="background:#6c63ff;color:#fff;text-decoration:none;padding:11px 22px;border-radius:8px;font-weight:bold">Log in now</a></p>';
+    return '<p style="margin:18px 0"><a href="' . e(cfg('base_url')) . '/login" style="background:#103c91;color:#fff;text-decoration:none;padding:11px 22px;border-radius:8px;font-weight:bold">Log in now</a></p>';
 }
 function safety_note(bool $mustChange): string {
-    return '<p style="color:#636780;font-size:12.5px">' . ($mustChange ? 'You will be asked to set a new password when you first log in. ' : 'You can change your password any time after logging in. ') .
+    return '<p style="color:#55637d;font-size:12.5px">' . ($mustChange ? 'You will be asked to set a new password when you first log in. ' : 'You can change your password any time after logging in. ') .
         'Keep this e-mail private and never share your password. If you did not expect this message, please contact your school.</p>';
 }
 /**

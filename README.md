@@ -1,4 +1,4 @@
-# IND – Innovative Network for Digital Education
+# IND – Innovative Network of Digital Education
 
 PHP 8 + SQLite, no external dependencies.
 

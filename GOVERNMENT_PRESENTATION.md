@@ -1,4 +1,4 @@
-# IND – Innovative Network for Digital Education
+# IND – Innovative Network of Digital Education
 ### Proposal / presentation notes for Government & Education Department
 
 > The name and tagline are set in `config.php`. Demo data is fictional.

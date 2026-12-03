@@ -275,7 +275,7 @@ document.querySelectorAll('[data-autosubmit]').forEach(function (s) { s.addEvent
 // A short shower of confetti after passing a test (not when the reader prefers less motion).
 (function () {
   if (!document.querySelector('[data-confetti]') || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-  var colours = ['#6c63ff', '#ff5c8a', '#ffc857', '#2cc58a', '#37b6c9'], layer = document.createElement('div'); layer.className = 'confetti'; layer.setAttribute('aria-hidden', 'true');
+  var colours = ['#103c91', '#ff9933', '#ff9933', '#008f65', '#2f66c4'], layer = document.createElement('div'); layer.className = 'confetti'; layer.setAttribute('aria-hidden', 'true');
   for (var i = 0; i < 80; i++) { var p = document.createElement('i'); p.style.left = Math.random() * 100 + '%'; p.style.background = colours[i % colours.length]; p.style.animationDelay = Math.random() * 0.8 + 's'; p.style.animationDuration = 2.2 + Math.random() * 1.6 + 's'; layer.appendChild(p); }
   document.body.appendChild(layer); setTimeout(function () { layer.remove(); }, 4800);
 })();

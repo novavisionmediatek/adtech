@@ -5,8 +5,8 @@ declare(strict_types=1);
 /** Round meter for a percentage. */
 function ring(float $pct, string $label, string $sub = ''): string {
     $p = max(0, min(100, $pct)); $c = 2 * M_PI * 52;
-    $tone = $p >= 75 ? '#12915f' : ($p >= 40 ? '#f5a524' : '#d92d54');
-    return '<figure class="ring"><svg viewBox="0 0 120 120" role="img" aria-label="' . e($label . ' ' . $pct . ' percent') . '"><circle cx="60" cy="60" r="52" fill="none" stroke="#ececf5" stroke-width="12"/>' .
+    $tone = $p >= 75 ? '#008f65' : ($p >= 40 ? '#ff9933' : '#d92d54');
+    return '<figure class="ring"><svg viewBox="0 0 120 120" role="img" aria-label="' . e($label . ' ' . $pct . ' percent') . '"><circle cx="60" cy="60" r="52" fill="none" stroke="#e9eef7" stroke-width="12"/>' .
         '<circle class="ring-fill" cx="60" cy="60" r="52" fill="none" stroke="' . $tone . '" stroke-width="12" stroke-linecap="round" stroke-dasharray="' . round($c * $p / 100, 2) . ' ' . round($c, 2) . '" transform="rotate(-90 60 60)"/>' .
         '<text x="60" y="68" text-anchor="middle">' . e((string)round($pct)) . '%</text></svg><figcaption><b>' . e($label) . '</b>' . ($sub !== '' ? '<small>' . e($sub) . '</small>' : '') . '</figcaption></figure>';
 }

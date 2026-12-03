@@ -34,8 +34,8 @@ function reset_request(string $id): void {
     run('INSERT INTO password_resets(user_id,token_hash,expires_at,created_at) VALUES(?,?,?,?)', [$u['id'], hash('sha256', $token), time() + RESET_MINUTES * 60, date('Y-m-d H:i:s')]);
     $link = rtrim((string)cfg('base_url'), '/') . '/reset?token=' . $token;
     $html = mail_wrap('Reset your password', '<p>Dear ' . e($to['name']) . ',</p><p>We received a request to reset the password of ' . e($who) . '.</p>' .
-        '<p style="margin:18px 0"><a href="' . e($link) . '" style="background:#6c63ff;color:#fff;text-decoration:none;padding:11px 22px;border-radius:8px;font-weight:bold">Set a new password</a></p>' .
-        '<p style="color:#636780;font-size:12.5px">This link works once and expires in ' . RESET_MINUTES . ' minutes. If you did not ask for this, ignore this e-mail - your password stays the same.</p>');
+        '<p style="margin:18px 0"><a href="' . e($link) . '" style="background:#103c91;color:#fff;text-decoration:none;padding:11px 22px;border-radius:8px;font-weight:bold">Set a new password</a></p>' .
+        '<p style="color:#55637d;font-size:12.5px">This link works once and expires in ' . RESET_MINUTES . ' minutes. If you did not ask for this, ignore this e-mail - your password stays the same.</p>');
     send_mail($to['email'], $to['name'], 'Reset your ' . cfg('app_name') . ' password', $html, $u['school_id'] ? (int)$u['school_id'] : null, [$token]);
     run('INSERT INTO audit(user_id,school_id,action,detail,ip) VALUES(?,?,?,?,?)', [$u['id'], $u['school_id'], 'password_reset_requested', '', $ip]);
 }

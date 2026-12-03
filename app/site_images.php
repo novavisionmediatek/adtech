@@ -11,7 +11,7 @@ const SITE_IMAGE_TYPES = [IMAGETYPE_JPEG => 'jpg', IMAGETYPE_PNG => 'png', IMAGE
 /** place => [group, name, where it is shown, demo picture, suggested size] */
 function site_places(): array {
     static $p = null; if ($p !== null) return $p;
-    $p = [];
+    $p = ['logo' => ['Brand', 'Logo', 'Every page: website and all logins', '/assets/img/logo.svg', '480 x 200']];
     $big = fn(string $key, string $name, string $where) => ['Page pictures', $name, $where, "/assets/img/scenes/$key.svg", '1280 x 840'];
     foreach (['campus' => ['School building', 'Home, About, Register school'], 'classroom' => ['Classroom', 'Home, About, Careers, Admission'], 'attendance' => ['Attendance', 'Home, Features, Blog'], 'onlineclass' => ['Video lecture', 'Home, Features, Blog'],
         'examhall' => ['Tests and exams', 'Home, Features'], 'parents' => ['Parent and child', 'Home, About, Features, Blog'], 'library' => ['Library', 'Home, Careers, Blog'], 'office' => ['School office', 'About, Compliance, Blog'], 'results' => ['Results', 'Features'],

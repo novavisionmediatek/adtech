@@ -9,7 +9,7 @@
     <span class="kicker" style="text-align:left">our mission</span>
     <h2 style="margin-top:0">Every child counted, every parent informed</h2>
     <p>In many schools the attendance register is still a paper book that is filled once a day. A child can be present in the morning and quietly leave after the second period &mdash; and nobody at home knows until the monthly report. Homework is shared in WhatsApp groups where it is buried within hours. Principals spend days adding up percentages by hand before an inspection.</p>
-    <p><b><?= e(cfg('app_name')) ?></b> (<?= e(cfg('tagline')) ?>) is a school management portal that fixes these everyday problems. Attendance is recorded <b>period by period and subject by subject</b>, homework and recorded lectures live in one place, and when a child is absent the parent gets an e-mail the same day.</p>
+    <p><b><?= e(cfg('app_name')) ?></b> (<?= e(cfg('full_name')) ?>) is a school management portal that fixes these everyday problems. Attendance is recorded <b>period by period and subject by subject</b>, homework and recorded lectures live in one place, and when a child is absent the parent gets an e-mail the same day.</p>
     <p>We built it for the realities of Indian schools: teachers who handle several classes, parents with one phone for the whole family, principals who must show clean records to education officers, and tight budgets that cannot afford heavy software.</p>
     <h3>Who it is for</h3>
     <ul class="check"><li><b>Principals &amp; school admins</b> &mdash; one place to run classes, staff, timetable, notices and reports.</li><li><b>Teachers</b> &mdash; a single day view for every period, across every class they teach.</li><li><b>Students</b> &mdash; their own attendance, homework, lectures and timetable.</li><li><b>Parents</b> &mdash; live visibility of each child, with instant absence alerts.</li><li><b>Education officers</b> &mdash; reliable, exportable, auditable attendance evidence.</li></ul>
@@ -17,6 +17,7 @@
   <div>
     <div class="card"><h3>Problems we solve</h3><ul class="check"><li>No visibility into period-wise bunking</li><li>Parents informed late &mdash; or never</li><li>Manual attendance-percentage calculation</li><li>Teachers juggling many classes with no single view</li><li>Homework and notes lost in chat groups</li><li>Absent students falling behind with no way to catch up</li><li>Messy records at inspection time</li></ul></div>
     <div class="card"><h3>Aligned with national priorities</h3><p class="muted">The portal supports goals of NEP 2020 (technology integration, parent involvement), Digital India and data-driven monitoring of attendance. See the <a href="/compliance"><b>compliance page</b></a> for exactly what is and is not claimed.</p></div>
+    <div class="callout"><b>Who runs it:</b> <?= e(cfg('app_name')) ?> is a private initiative by <?= e(cfg('owner')) ?> It is not a government product and is not affiliated with any government.</div>
     <div class="callout"><b>Honest note:</b> <?= e(cfg('app_name')) ?> is a young product. <?= cfg('demo_mode') ? 'This site runs on demo data so you can try every dashboard safely. ' : '' ?>We would rather earn trust with a small successful pilot than make big promises.</div>
   </div>
 </div></section>

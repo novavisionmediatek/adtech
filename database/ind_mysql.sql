@@ -1,5 +1,5 @@
 -- =====================================================================
---  IND - Innovative Network for Digital Education
+--  IND - Innovative Network of Digital Education
 --  MySQL 8.0+ / MariaDB 10.5+ schema  (InnoDB, utf8mb4)
 --  Import: phpMyAdmin > select YOUR database (left side) > Import. Works on shared hosting
 --          (no CREATE DATABASE / USE needed). CLI: mysql -u user -p dbname < ind_mysql.sql

@@ -2,11 +2,16 @@
 declare(strict_types=1);
 
 const FONT_LINK = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' .
-    '<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">';
+    '<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">';
 
 /* ---------- small UI helpers ---------- */
-/** Logo mark, portal name and tagline. */
-function brand_html(): string { $n = (string)cfg('app_name'); return '<span class="brand-mark">' . e(mb_substr($n, 0, 1)) . '</span><span>' . e($n) . '<small>' . e(cfg('tagline')) . '</small></span>'; }
+/** The logo (the super admin's upload, otherwise the IND wordmark) with the full name. */
+function brand_html(): string {
+    $n = (string)cfg('app_name'); $logo = site_picture_custom('logo');
+    return ($logo ? '<img class="brand-logo" src="' . e($logo) . '" alt="' . e($n) . '">' : '<span class="wordmark">' . e($n) . '</span>') . '<span class="brand-full">' . e(cfg('full_name')) . '</span>';
+}
+/** Ownership line required by the brand guidelines. */
+function initiative(): string { return 'An initiative by ' . e(cfg('owner')); }
 /** Address of a file in public/ with its change time, so caches fetch the new one after an update. */
 function asset(string $path): string { $f = ROOT . '/public' . $path; return $path . (is_file($f) ? '?v=' . filemtime($f) : ''); }
 function flash_html(): string {
@@ -57,7 +62,7 @@ function public_header(string $title, string $desc = ''): void {
     $u = me();
     echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' .
         '<title>' . e($title) . ' | ' . e($app) . '</title><meta name="description" content="' . e($desc ?: cfg('tagline')) . '">' .
-        FONT_LINK . '<link rel="stylesheet" href="' . asset('/assets/css/app.css') . '"></head><body class="public p-' . e($first === '' ? 'home' : preg_replace('/[^a-z]/', '', $first)) . '">';
+        FONT_LINK . '<link rel="icon" type="image/svg+xml" href="' . asset('/assets/img/favicon.svg') . '"><link rel="stylesheet" href="' . asset('/assets/css/app.css') . '"></head><body class="public p-' . e($first === '' ? 'home' : preg_replace('/[^a-z]/', '', $first)) . '">';
     if ($head = site_picture_custom('head-' . ($first === 'reset' ? 'forgot' : preg_replace('/[^a-z]/', '', $first)))) echo '<style>body.public .page-hero:before{background:center/cover no-repeat url("' . e($head) . '");border-radius:18px}</style>';
     echo '<div class="topline"><div class="container"><span>' . (cfg('demo_mode') ? 'Demo portal &middot; all names and records are sample data' : e(cfg('tagline'))) . '</span>' .
         '<span><a href="/compliance">Security</a><a href="mailto:' . e(cfg('admin_email')) . '">' . e(cfg('admin_email')) . '</a></span></div></div>' .
@@ -73,11 +78,11 @@ function public_header(string $title, string $desc = ''): void {
 function public_footer(): void {
     $app = e(cfg('app_name'));
     echo '</main><footer class="site-footer"><div class="periodbar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="container foot-grid"><div><div class="brand light">' . brand_html() . '</div>' .
-        '<p>Built for schools, teachers, students and parents across India.</p></div>' .
+        '<p><b>' . e(cfg('tagline')) . '</b><br>Connecting schools, teachers, students and parents.</p><p class="brand-initiative">' . initiative() . '<br>Rooted in India. Powered by Technology.</p></div>' .
         '<div><h4>Portal</h4><a href="/features">Features</a><a href="/compliance">Compliance &amp; Security</a><a href="/login">Login</a><a href="/signup">Register your school</a><a href="/admission">Apply for admission</a></div>' .
         '<div><h4>Company</h4><a href="/about">About</a><a href="/blog">Blog</a><a href="/careers">Careers</a><a href="/contact">Contact</a></div>' .
         '<div><h4>Legal</h4><a href="/privacy">Privacy &amp; Data Protection</a><a href="/privacy#terms">Terms of use</a></div></div>' .
-        '<div class="container copy">&copy; ' . date('Y') . ' ' . $app . '. All rights reserved. Student data is processed only for school administration.</div></footer>' .
+        '<div class="container copy foot-brandline"><span>&copy; ' . date('Y') . ' ' . e(cfg('owner')) . ' All rights reserved.</span><span>' . $app . ' is a private initiative and is not affiliated with any government.</span></div></footer>' .
         '<script src="' . asset('/assets/js/app.js') . '"></script></body></html>';
 }
 
@@ -105,7 +110,7 @@ function dash_header(string $title, string $actions = ''): void {
     $waiting = $u['role'] === 'school_admin' ? pending_leave_count((int)$u['school_id']) : 0;
     $newAdm = $u['role'] === 'school_admin' ? (int)val("SELECT COUNT(*) FROM admissions WHERE school_id=? AND status='new'", [$u['school_id']]) : 0;
     echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' .
-        '<title>' . e($title) . ' | ' . $app . '</title>' . FONT_LINK . '<link rel="stylesheet" href="' . asset('/assets/css/app.css') . '"></head><body class="dash">';
+        '<title>' . e($title) . ' | ' . $app . '</title>' . FONT_LINK . '<link rel="icon" type="image/svg+xml" href="' . asset('/assets/img/favicon.svg') . '"><link rel="stylesheet" href="' . asset('/assets/css/app.css') . '"></head><body class="dash">';
     echo '<input type="checkbox" id="sidetoggle" class="navtoggle"><aside class="sidebar"><a class="brand light" href="/">' . brand_html() . '</a>';
     echo '<div class="who"><b>' . e($u['name']) . '</b><span>' . e(ROLE_LABEL[$u['role']]) . ($u['school_name'] ? ' &middot; ' . e($u['school_name']) : '') . '</span></div><nav>';
     $navPath = ['student/test' => 'student/tests', 'faculty/quiz' => 'faculty/lectures', 'faculty/lecture_edit' => 'faculty/lectures'][$path] ?? $path;
@@ -115,7 +120,7 @@ function dash_header(string $title, string $actions = ''): void {
         $count = $href === 'admin/requests' ? $waiting : ($href === 'admin/admissions' ? $newAdm : 0);
         echo '<a href="' . url($href) . '"' . $active . '><i>' . ico($icon) . '</i>' . e($label) . ($count ? '<em class="nav-count">' . $count . '</em>' : '') . '</a>';
     }
-    echo '</nav><div class="side-foot">' . lang_switch_link() . '<a href="/account/password">Change password</a><a href="/logout">Logout</a></div></aside>';
+    echo '</nav><span class="brand-initiative">' . initiative() . '</span><div class="side-foot">' . lang_switch_link() . '<a href="/account/password">Change password</a><a href="/logout">Logout</a></div></aside>';
     echo '<div class="content"><header class="topbar"><label for="sidetoggle" class="burger" aria-label="Menu">&#9776;</label><h1>' . e($title) . '</h1><div class="top-actions">' . $actions .
         '<span class="muted">' . date('D, d M Y') . '</span></div></header><div class="page">' . flash_html() . page_banner($path, $u);
 }

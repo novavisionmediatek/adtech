@@ -10,7 +10,7 @@ $can = function (array $st) use ($u): bool {
 $student = fn(int $sid) => row('SELECT st.*, su.name, c.name cname, c.section, p.name pname FROM students st JOIN users su ON su.id=st.user_id JOIN classes c ON c.id=st.class_id LEFT JOIN users p ON p.id=st.parent_id WHERE st.id=?', [$sid]);
 $sheet = function (string $title, array $school, string $body) use ($u): never {
     dash_header($title, '<button class="btn btn-sm btn-primary" data-print>&#128424; Print / Save as PDF</button>');
-    echo '<div class="paper"><div class="paper-head"><h2>' . e($school['name']) . '</h2><p>' . e(implode(', ', array_filter([$school['address'], $school['city'], $school['state'], $school['pincode']]))) . '</p><p>' .
+    echo '<div class="paper"><div class="paper-brand"><span class="brand">' . brand_html() . '</span></div><div class="paper-head"><h2>' . e($school['name']) . '</h2><p>' . e(implode(', ', array_filter([$school['address'], $school['city'], $school['state'], $school['pincode']]))) . '</p><p>' .
         e(implode('  |  ', array_filter([$school['board'] ? 'Board: ' . $school['board'] : '', $school['udise'] ? 'UDISE: ' . $school['udise'] : '', $school['phone'] ? 'Phone: ' . $school['phone'] : '']))) . '</p></div>' . $body . '</div>';
     dash_footer(); exit;
 };

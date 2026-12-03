@@ -59,9 +59,9 @@ function xlsx_build(array $sheets): string {
     $fill = fn(string $rgb) => '<fill><patternFill patternType="solid"><fgColor rgb="FF' . $rgb . '"/><bgColor indexed="64"/></patternFill></fill>';
     $xf = fn(int $font, int $fl, bool $center) => '<xf numFmtId="0" fontId="' . $font . '" fillId="' . $fl . '" borderId="0" xfId="0" applyFont="1" applyFill="1"' . ($center ? ' applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>' : '/>');
     $files['xl/styles.xml'] = $head . '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' .
-        '<fonts count="7"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="15"/><color rgb="FF130D2E"/><name val="Calibri"/></font>' .
-        '<font><sz val="11"/><color rgb="FF0A7048"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFB31B40"/><name val="Calibri"/></font><font><sz val="11"/><color rgb="FF895D00"/><name val="Calibri"/></font><font><sz val="10"/><color rgb="FF636780"/><name val="Calibri"/></font></fonts>' .
-        '<fills count="6"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>' . $fill('130D2E') . $fill('DCF4E8') . $fill('FDE3E9') . $fill('FFF0C2') . '</fills>' .
+        '<fonts count="7"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="15"/><color rgb="FF103C91"/><name val="Calibri"/></font>' .
+        '<font><sz val="11"/><color rgb="FF006B4C"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFB31B40"/><name val="Calibri"/></font><font><sz val="11"/><color rgb="FF8A4B00"/><name val="Calibri"/></font><font><sz val="10"/><color rgb="FF636780"/><name val="Calibri"/></font></fonts>' .
+        '<fills count="6"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>' . $fill('103C91') . $fill('DCF1EA') . $fill('FDE3E9') . $fill('FFF1E0') . '</fills>' .
         '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' .
         '<cellXfs count="8">' . $xf(0, 0, false) . $xf(1, 2, true) . $xf(2, 0, false) . $xf(3, 3, true) . $xf(4, 4, true) . $xf(5, 5, true) . $xf(6, 0, false) . $xf(0, 0, true) . '</cellXfs>' .
         '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';

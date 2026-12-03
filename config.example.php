@@ -5,7 +5,9 @@
 // ---------------------------------------------------------------
 return [
     'app_name'   => 'IND',
-    'tagline'    => 'Innovative Network for Digital Education',
+    'tagline'    => 'One Nation. One Platform. Connected Education.',
+    'full_name'  => 'Innovative Network of Digital Education',
+    'owner'      => 'Matrigyan Pvt. Ltd.',     // shown as "An initiative by ..."
     'base_url'   => 'http://localhost:8000',
     'timezone'   => 'Asia/Kolkata',
     'admin_email'=> 'support@ind.test',   // receives "Contact us" messages

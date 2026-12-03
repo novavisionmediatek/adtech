@@ -3,10 +3,12 @@ declare(strict_types=1);
 
 function mail_wrap(string $title, string $body): string {
     $app = e(cfg('app_name'));
-    return '<div style="font-family:Segoe UI,Arial,sans-serif;max-width:560px;margin:auto;border:1px solid #e4e4ef;border-radius:12px;overflow:hidden">' .
-        '<div style="background:#130d2e;color:#fff;border-bottom:5px solid #6c63ff;padding:16px 22px"><b style="font-size:18px">' . $app . '</b><div style="font-size:11px;opacity:.7">' . e(cfg('tagline')) . '</div><div style="font-size:12px;opacity:.8">' . e($title) . '</div></div>' .
-        '<div style="padding:22px;color:#130d2e;font-size:14px;line-height:1.6">' . $body . '</div>' .
-        '<div style="background:#f4f4f9;color:#636780;padding:12px 22px;font-size:11px">Automated message from ' . $app . '. Please do not reply.</div></div>';
+    return '<div style="font-family:Lato,Segoe UI,Arial,sans-serif;max-width:560px;margin:auto;border:1px solid #dfe5f0;border-radius:12px;overflow:hidden;background:#ffffff">' .
+        '<div style="padding:16px 22px 12px"><b style="font-size:26px;color:#103c91">' . $app . '</b><div style="font-size:11px;color:#55637d">' . e(cfg('full_name')) . '</div></div>' .
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="height:3px;background:#ff9933;width:50%"></td><td style="height:3px;background:#008f65;width:50%"></td></tr></table>' .
+        '<div style="padding:16px 22px 0;font-weight:bold;color:#103c91;font-size:16px">' . e($title) . '</div>' .
+        '<div style="padding:12px 22px 22px;color:#14213d;font-size:14px;line-height:1.6">' . $body . '</div>' .
+        '<div style="background:#f6f8fc;color:#55637d;padding:12px 22px;font-size:11px">Automated message from ' . $app . '. Please do not reply.<br>' . e(cfg('tagline')) . ' &middot; An initiative by ' . e(cfg('owner')) . '</div></div>';
 }
 
 /**
